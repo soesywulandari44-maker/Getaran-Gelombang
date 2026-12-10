@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Sains: Getaran, Gelombang & Cahaya — SMP Negeri 10 Jember</title>
+  <meta name="description" content="Media pembelajaran interaktif gamifikasi IPA SMP Kelas 8 Fase D tentang Getaran, Gelombang, Sifat Cahaya, dan Alat Optik Sederhana." />
+
+  <!-- Font Pixel & Sans-Serif yang Mudah Dibaca (memiliki fallback sistem agar tetap ringan & bisa offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF versi tetap dari cdnjs.cloudflare.com untuk fitur Unduh Laporan PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    /* =====================================================================
+       DESAIN VISUAL: CERAH-PLAYFUL, RETRO PIXEL, ALAM, 3 DIMENSI (TACTILE)
+       ===================================================================== */
+    :root {
+      --sky-top: #cbeafe;
+      --sky-bottom: #eef9ff;
+      --meadow-bg: #eef9ec;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #1e293b;
+
+      --emerald: #16a34a;
+      --emerald-dark: #15803d;
+      --emerald-soft: #dcfce7;
+
+      --azure: #0284c7;
+      --azure-dark: #0369a1;
+      --azure-soft: #e0f2fe;
+
+      --amber: #d97706;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fef3c7;
+
+      --coral: #dc2626;
+      --coral-dark: #b91c1c;
+      --coral-soft: #fee2e2;
+
+      --font-pixel: 'Silkscreen', 'Courier New', monospace;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --shadow-3d: 0 6px 0 #1e293b;
+      --shadow-3d-sm: 0 4px 0 #1e293b;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 48%, var(--meadow-bg) 100%);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fokus keyboard aksesibel (WCAG AA) */
+    :focus-visible {
+      outline: 3px solid var(--amber-bright);
+      outline-offset: 3px;
+    }
+
+    /* Hormati prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =====================================================================
+       TATA LETAK UTAMA & KARTU 3D RETRO
+       ===================================================================== */
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+      position: relative;
+    }
+
+    .card-3d {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d);
+      padding: 20px;
+    }
+
+    .card-3d-soft {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--border);
+      padding: 16px;
+    }
+
+    .pixel-title {
+      font-family: var(--font-pixel);
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tombol Taktil 3D (minimal sentuhan 44px) */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-3d-sm);
+      cursor: pointer;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.12s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--border);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--border);
+      box-shadow: 0 4px 0 #14532d;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--emerald-dark);
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .btn-azure {
+      background: var(--azure);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0c4a6e;
+    }
+    .btn-azure:hover:not(:disabled) {
+      background: var(--azure-dark);
+      box-shadow: 0 5px 0 #0c4a6e;
+    }
+
+    .btn-amber {
+      background: var(--amber-bright);
+      color: #0f172a;
+      box-shadow: 0 4px 0 #92400e;
+    }
+
+    .btn-danger {
+      background: var(--coral);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #7f1d1d;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       HUD ATAS (STICKY RINGKAS <= 15% TINGGI MOBILE)
+       ===================================================================== */
+    .hud-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 var(--border);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hud-title {
+      font-family: var(--font-pixel);
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hud-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hud-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .hud-streak-hot {
+      color: #b45309;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       PEMANDU SAINS UMOY SOESY & DIALOG
+       ===================================================================== */
+    .mascot-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fffbeb;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 var(--border);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mascot-avatar {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+      overflow: hidden;
+      background: #fef3c7;
+      animation: guideBob 2.8s ease-in-out infinite;
+    }
+
+    .mascot-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      display: block;
+    }
+
+    @keyframes guideBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .mascot-name {
+      font-family: var(--font-pixel);
+      font-size: 0.78rem;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+
+    .mascot-text {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       GRID & FORM INPUT (TANPA TAG <form>)
+       ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hud-sub {
+        display: none;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .input-3d {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 3px 0 rgba(15, 23, 42, 0.08);
+    }
+
+    /* =====================================================================
+       PETA PETUALANGAN 4 LEVEL (BIOMA ALAM 3D-PIXEL)
+       ===================================================================== */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .level-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+
+    .level-card.locked {
+      background: #f1f5f9;
+      opacity: 0.78;
+    }
+
+    .level-biome-banner {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 86px;
+      background: #dbeafe;
+    }
+
+    .level-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stars-row {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    /* =====================================================================
+       ARENA TANTANGAN & SIMULASI INTERAKTIF
+       ===================================================================== */
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .stage-box {
+      background: #f0f9ff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .stage-svg-wrap {
+      width: 100%;
+      max-height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stage-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      display: block;
+    }
+
+    /* Pilihan Ganda & Benar-Salah */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 0 var(--border);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .option-btn.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-dark);
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral-dark);
+      box-shadow: 0 4px 0 var(--coral-dark);
+    }
+
+    /* Seret-Lepas & Ketuk-Pasangkan */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .match-item {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-item.selected {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+
+    .match-item.paired {
+      background: var(--azure-soft);
+      border-color: var(--azure-dark);
+    }
+
+    .match-slot {
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      text-align: left;
+      background: #f8fafc;
+      border: 3px dashed #64748b;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .match-slot.drag-over {
+      background: var(--amber-soft);
+      border-style: solid;
+      border-color: var(--amber);
+    }
+
+    .match-slot.filled {
+      background: #ffffff;
+      border-style: solid;
+      border-color: var(--border);
+    }
+
+    .match-slot.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-dark);
+    }
+
+    .match-slot.is-wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral-dark);
+    }
+
+    /* Slider Simulasi */
+    .slider-panel {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .range-3d {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--azure);
+      cursor: pointer;
+    }
+
+    /* Kotak Hint & Umpan Balik */
+    .hint-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--amber-soft);
+      border: 2px solid var(--amber);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .feedback-box.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-dark);
+    }
+
+    .feedback-box.no {
+      background: var(--coral-soft);
+      border-color: var(--coral-dark);
+    }
+
+    /* Lencana & Papan Skor */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .badge-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .badge-card.earned {
+      background: #fffbeb;
+      box-shadow: 0 3px 0 var(--border);
+    }
+
+    .badge-card.locked {
+      opacity: 0.5;
+      background: #f1f5f9;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 8px 10px;
+      border-bottom: 2px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .leaderboard-table th {
+      font-weight: 800;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Modal Konfirmasi & Toast Lencana */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-panel {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d);
+      padding: 20px;
+    }
+
+    .badge-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: #fffbeb;
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d);
+      padding: 14px 18px;
+      max-width: 320px;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ===================================================================
+         HUD ATAS (Navigasi Ringkas & Indikator Game)
+         =================================================================== -->
+    <header class="hud-bar" role="banner">
+      <div class="hud-brand">
+        <button type="button" id="btn-back-map" class="btn-3d btn-sm hidden" aria-label="Kembali ke Peta Petualangan">
+          ← Peta
+        </button>
+        <div>
+          <div class="hud-title">PETUALANGAN GELOMBANG</div>
+          <div class="hud-sub" id="hud-school">SMP Negeri 10 Jember · IPA Kelas 8 (Fase D)</div>
+        </div>
+      </div>
+
+      <div class="hud-stats" id="hud-stats" aria-live="polite">
+        <span class="hud-stat" title="Nama Pemain">🎒 <span id="hud-player">Penjelajah</span></span>
+        <span class="hud-stat" title="Nyawa Tersisa">❤️ <span id="hud-lives" class="mono-num">3</span></span>
+        <span class="hud-stat" id="hud-streak-wrap" title="Beruntun Benar">🔥 <span id="hud-streak" class="mono-num">x1</span></span>
+        <span class="hud-stat" title="Skor Total">⭐ <span id="hud-score" class="mono-num">0</span></span>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" id="btn-music" class="btn-3d btn-sm" aria-pressed="true" title="Putar/Jeda Musik Latar">
+          🎵 Musik
+        </button>
+        <button type="button" id="btn-mute" class="btn-3d btn-sm" aria-pressed="false" title="Aktifkan/Bisukan Semua Suara">
+          🔊 Suara
+        </button>
+        <button type="button" id="btn-restart" class="btn-3d btn-sm hidden" title="Mulai Ulang Petualangan">
+          ↺ Ulang
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         KARTU DIALOG PEMANDU SAINS UMOY SOESY
+         =================================================================== -->
+    <section class="mascot-bar" aria-label="Pemandu Petualangan Umoy Soesy">
+      <div class="mascot-avatar" id="mascot-avatar-box"></div>
+      <div>
+        <div class="mascot-name" id="guide-name-label">UMOY SOESY · PEMANDU SAINS</div>
+        <p class="mascot-text" id="mascot-message">Selamat datang! Ayo jelajahi dunia getaran, gelombang, cahaya, dan alat optik bersama Umoy Soesy di SMP Negeri 10 Jember!</p>
+      </div>
+    </section>
+
+    <!-- Musik Latar (Backsound) Petualangan -->
+    <audio id="bgm-audio" src="/assets/aistudio/Mariah_Carey_-_Hero_Karaoke_Lower_Key_971f3596.mp3" loop preload="auto"></audio>
+
+    <!-- ===================================================================
+         KONTEN UTAMA DINAMIS
+         =================================================================== -->
+    <main id="app-main" tabindex="-1"></main>
+  </div>
+
+  <!-- Toast Notifikasi Lencana -->
+  <div id="badge-toast" class="badge-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal Konfirmasi Mulai Ulang (Pengganti window.confirm) -->
+  <div id="restart-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <h2 id="modal-title" class="pixel-title" style="font-size:1.05rem; margin-top:0;">Mulai Ulang Petualangan?</h2>
+      <p style="margin:8px 0 18px; color:var(--ink-muted);">
+        Progres level, nyawa, dan skor sesi ini akan direset ke awal. Skor tertinggi di Papan Skor tetap tersimpan aman.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" id="btn-cancel-restart" class="btn-3d">Batal</button>
+        <button type="button" id="btn-confirm-restart" class="btn-3d btn-danger">Ya, Mulai Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =======================================================================
+       BAGIAN 1: KONFIGURASI GURU (MUDAH DIEDIT!)
+       Guru cukup mengedit objek GAME_CONFIG di bawah ini untuk mengganti:
+       - Identitas sekolah, topik, ambang lulus, jumlah nyawa, aturan poin
+       - Daftar level, tujuan pembelajaran (TP), soal, kunci, dan pembahasan
+       ======================================================================= */
+    const GAME_CONFIG = {
+      schoolName: "SMP Negeri 10 Jember",
+      subject: "IPA · Kelas 8 (Fase D)",
+      topic: "Getaran, Gelombang, Cahaya & Alat Optik",
+      pdfTopicSlug: "Getaran_dan_Gelombang",
+      estimatedDuration: "± 120 menit",
+      guideName: "Umoy Soesy",
+      guidePhoto: "/assets/aistudio/Getaran_63e1f37b.webp",
+      backsoundUrl: "/assets/aistudio/Mariah_Carey_-_Hero_Karaoke_Lower_Key_971f3596.mp3",
+
+      // Aturan Gamifikasi
+      maxLives: 3,                 // Jumlah nyawa (hati) per percobaan level
+      passThresholdPercent: 60,    // Ambang lulus minimal (%) untuk membuka level berikutnya
+      pointsBase: 10,              // Poin dasar per jawaban benar (salah = 0, tidak minus)
+      speedBonusRules: [           // Bonus kecepatan opsional (longgar agar tidak menekan)
+        { maxSeconds: 25, bonus: 5 },
+        { maxSeconds: 45, bonus: 3 },
+        { maxSeconds: 75, bonus: 1 }
+      ],
+      streakMultipliers: [         // Pengali poin dasar berdasarkan jawaban benar beruntun
+        { minStreak: 5, multiplier: 3 },
+        { minStreak: 3, multiplier: 2 },
+        { minStreak: 0, multiplier: 1 }
+      ],
+      leaderboardLimit: 5,         // Jumlah skor tertinggi di perangkat
+      storageKeyState: "smpn10_jember_getaran_state_v1",
+      storageKeyScores: "smpn10_jember_getaran_scores_v1",
+
+      // Daftar Lencana Pencapaian
+      badges: [
+        {
+          id: "pemula",
+          icon: "🌱",
+          title: "Penjelajah Pemula",
+          desc: "Menuntaskan Level 1 (Lembah Bandul)."
+        },
+        {
+          id: "streak5",
+          icon: "🔥",
+          title: "Kombo Api (Streak 5)",
+          desc: "Menjawab benar 5 soal berturut-turut."
+        },
+        {
+          id: "sempurna",
+          icon: "🛡️",
+          title: "Tanpa Salah",
+          desc: "Lulus 1 level penuh tanpa kehilangan nyawa."
+        },
+        {
+          id: "tuntas",
+          icon: "🏆",
+          title: "Ilmuwan Muda",
+          desc: "Menuntaskan seluruh 4 level petualangan."
+        },
+        {
+          id: "kilat",
+          icon: "⚡",
+          title: "Kilat Sains",
+          desc: "Meraih total skor minimal 350 poin."
+        }
+      ],
+
+      // 4 Level Berurutan sesuai Tujuan Pembelajaran (4.1 - 4.4)
+      levels: [
+        {
+          id: 1,
+          code: "TP 4.1",
+          name: "Lembah Bandul",
+          subtitle: "Getaran, Frekuensi, Periode & Amplitudo",
+          biome: "valley",
+          learningGoal: "4.1 Menganalisis besaran-besaran pada getaran (frekuensi dan periode).",
+          introNote: "Di Lembah Bandul, ayunan pohon dan senar gitar bergetar di sekitar titik setimbang. Mari selidiki frekuensi (f) dan periode (T)!",
+          questions: [
+            {
+              id: "L1Q1",
+              type: "choice",
+              cognitive: "Memahami",
+              visual: "pendulum_motion",
+              prompt: "Sebuah bandul ayunan taman berayun dari titik kiri (A), melewati titik setimbang (B), menuju titik kanan (C), lalu kembali ke B dan berhenti di A. Gerakan A → B → C → B → A tersebut disebut...",
+              options: [
+                "1 getaran penuh",
+                "1/2 getaran",
+                "2 getaran",
+                "1 amplitudo"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Getaran penuh berarti benda bergerak bolak-balik kembali ke titik awal dengan arah gerak yang sama.",
+                "Dari A ke C baru menempuh setengah siklus; perjalanan kembali C → B → A melengkapinya menjadi 1 siklus penuh."
+              ],
+              explanation: "Satu getaran penuh adalah satu kali gerak bolak-balik lengkap (A → B → C → B → A). Jika hanya A → B → C, itu baru 1/2 getaran."
+            },
+            {
+              id: "L1Q2",
+              type: "slider_predict",
+              cognitive: "Menerapkan",
+              visual: "pendulum_sim",
+              sliderConfig: {
+                label: "Atur Amplitudo Simulasi (Jarak B ke A / B ke C)",
+                min: 4,
+                max: 12,
+                step: 2,
+                initial: 8,
+                targetValue: 8,
+                unit: "cm"
+              },
+              prompt: "Gunakan penggeser simulasi di atas hingga Amplitudo (A) tepat bernilai 8 cm! Jika jarak titik setimbang (B) ke simpangan terjauh (A) adalah 8 cm, berapakah jarak total lintasan lurus dari titik A ke titik C?",
+              options: ["4 cm", "8 cm", "16 cm", "32 cm"],
+              answerIndex: 2,
+              hints: [
+                "Amplitudo adalah simpangan terjauh yang diukur dari titik setimbang (tengah B).",
+                "Jarak A ke C terdiri atas dua kali simpangan: dari A ke B ditambah dari B ke C."
+              ],
+              explanation: "Amplitudo (A) adalah jarak dari titik setimbang B ke A (8 cm). Karena simetris, jarak B ke C juga 8 cm, sehingga jarak A ke C = 2 × 8 cm = 16 cm."
+            },
+            {
+              id: "L1Q3",
+              type: "numeric_input",
+              cognitive: "Menerapkan",
+              visual: "guitar_string",
+              prompt: "Senar gitar dipetik sehingga bergetar sebanyak 120 kali dalam waktu 4 sekon. Hitunglah frekuensi getaran senar gitar tersebut!",
+              unit: "Hz",
+              acceptedAnswers: ["30", "30.0", "30,0"],
+              hints: [
+                "Frekuensi (f) menyatakan banyaknya getaran yang terjadi setiap 1 sekon.",
+                "Gunakan rumus f = n / t, dengan n = 120 getaran dan t = 4 sekon."
+              ],
+              explanation: "Frekuensi dihitung dengan f = n / t = 120 / 4 = 30 Hz. Artinya senar gitar bergetar 30 kali setiap detiknya."
+            },
+            {
+              id: "L1Q4",
+              type: "numeric_input",
+              cognitive: "Menerapkan",
+              visual: "swing_park",
+              prompt: "Sebuah ayunan di halaman sekolah bergetar dengan frekuensi 0,5 Hz. Berapakah periode getaran ayunan tersebut?",
+              unit: "sekon",
+              acceptedAnswers: ["2", "2.0", "2,0"],
+              hints: [
+                "Periode (T) adalah waktu yang dibutuhkan untuk melakukan 1 getaran penuh.",
+                "Hubungan periode dan frekuensi adalah T = 1 / f."
+              ],
+              explanation: "Periode T = 1 / f = 1 / 0,5 = 2 sekon. Dalam 1 detik ayunan baru menempuh setengah getaran, sehingga perlu 2 sekon untuk 1 getaran penuh."
+            },
+            {
+              id: "L1Q5",
+              type: "true_false",
+              cognitive: "Memahami",
+              visual: "pendulum_mass",
+              prompt: "Pernyataan: Jika massa bola pada bandul diganti menjadi dua kali lebih berat (sementara panjang tali tetap sama), maka periode ayunan bandul akan menjadi dua kali lebih lambat.",
+              answerBool: false,
+              hints: [
+                "Ingat hasil percobaan bandul sederhana: besaran apa saja yang memengaruhi waktu ayunan?",
+                "Periode bandul sederhana hanya dipengaruhi oleh panjang tali (L) dan percepatan gravitasi (g)."
+              ],
+              explanation: "SALAH. Pada bandul sederhana, periode ayunan tidak bergantung pada massa beban. Mengubah panjang tali barulah yang mengubah periode ayunan."
+            },
+            {
+              id: "L1Q6",
+              type: "drag_match",
+              cognitive: "Mengingat",
+              visual: "wave_terms",
+              prompt: "Pasangkan besaran getaran di sebelah kiri dengan arti dan satuannya yang tepat di sebelah kanan!",
+              pairs: [
+                { id: "p1", left: "Frekuensi (f)", right: "Banyak getaran per detik (Hertz / Hz)" },
+                { id: "p2", left: "Periode (T)", right: "Waktu untuk 1 getaran penuh (sekon)" },
+                { id: "p3", left: "Amplitudo (A)", right: "Simpangan terjauh dari titik setimbang (cm)" },
+                { id: "p4", left: "Titik Setimbang", right: "Posisi diam benda saat tidak digetarkan" }
+              ],
+              hints: [
+                "Perhatikan satuannya: Hertz untuk jumlah per detik, sedangkan sekon untuk satuan waktu.",
+                "Amplitudo selalu berkaitan dengan jarak simpangan terjauh dari posisi tengah."
+              ],
+              explanation: "Frekuensi (Hz) = n/t, Periode (s) = t/n, Amplitudo = simpangan terjauh, dan titik setimbang adalah posisi tengah saat diam."
+            }
+          ]
+        },
+        {
+          id: 2,
+          code: "TP 4.2",
+          name: "Pantai Gelombang",
+          subtitle: "Gelombang sebagai Getaran yang Merambat",
+          biome: "coast",
+          learningGoal: "4.2 Menjelaskan konsep gelombang sebagai getaran yang merambat.",
+          introNote: "Di Pantai Gelombang, ombak beriak menuju tepian. Apakah air laut ikut berpindah bersama ombak, atau hanya energinya yang merambat?",
+          questions: [
+            {
+              id: "L2Q1",
+              type: "true_false",
+              cognitive: "Memahami",
+              visual: "boat_wave",
+              prompt: "Pernyataan: Ketika gelombang air laut merambat menuju pantai, perahu mainan yang mengapung akan bergerak naik-turun di tempat karena gelombang merambatkan energi tanpa memindahkan medium air secara permanen.",
+              answerBool: true,
+              hints: [
+                "Bayangkan daun atau gabus di kolam yang dilempari batu: apakah daun langsung terbawa riak ke tepi?",
+                "Partikel medium hanya bergetar di sekitar titik setimbangnya sambil meneruskan energi getaran."
+              ],
+              explanation: "BENAR. Gelombang adalah getaran yang merambat membawa energi. Mediumnya (air) hanya bergetar naik-turun di tempat dan tidak ikut berpindah permanen."
+            },
+            {
+              id: "L2Q2",
+              type: "choice",
+              cognitive: "Menerapkan",
+              visual: "transverse_diagram",
+              prompt: "Perhatikan diagram gelombang tali berikut! Sebuah gelombang transversal membentuk 2 bukit dan 2 lembah dalam jarak total 12 meter. Berapakah panjang satu gelombang (λ)?",
+              options: ["6 meter", "3 meter", "12 meter", "24 meter"],
+              answerIndex: 0,
+              hints: [
+                "Satu panjang gelombang (λ) transversal terdiri atas 1 bukit dan 1 lembah.",
+                "2 bukit dan 2 lembah berarti terdapat 2 gelombang penuh dalam jarak 12 meter."
+              ],
+              explanation: "1 gelombang = 1 bukit + 1 lembah. Karena ada 2 bukit dan 2 lembah, berarti n = 2 gelombang. Jadi λ = 12 m / 2 = 6 meter."
+            },
+            {
+              id: "L2Q3",
+              type: "drag_match",
+              cognitive: "Memahami",
+              visual: "wave_types",
+              prompt: "Pasangkan peristiwa gelombang sehari-hari berikut dengan jenis gelombang yang paling tepat!",
+              pairs: [
+                { id: "w1", left: "Tali digerakkan naik-turun", right: "Transversal (arah getar tegak lurus rambat)" },
+                { id: "w2", left: "Gelombang bunyi di udara", right: "Longitudinal (berupa rapatan & regangan)" },
+                { id: "w3", left: "Cahaya Matahari ke Bumi", right: "Elektromagnetik (merambat tanpa medium)" },
+                { id: "w4", left: "Riak permukaan kolam", right: "Mekanik (memerlukan medium air)" }
+              ],
+              hints: [
+                "Gelombang bunyi dan slinki yang didorong-tarik arah getarnya sejajar arah rambat (longitudinal).",
+                "Cahaya dapat melewati ruang hampa luar angkasa sehingga termasuk elektromagnetik."
+              ],
+              explanation: "Tali adalah transversal, bunyi adalah longitudinal (rapatan-regangan), cahaya adalah elektromagnetik (tanpa medium), dan riak air adalah gelombang mekanik."
+            },
+            {
+              id: "L2Q4",
+              type: "numeric_input",
+              cognitive: "Menerapkan",
+              visual: "lake_wave",
+              prompt: "Gelombang di permukaan danau merambat dengan panjang gelombang (λ) 2 meter dan frekuensi (f) 4 Hz. Berapakah cepat rambat gelombang tersebut?",
+              unit: "m/s",
+              acceptedAnswers: ["8", "8.0", "8,0"],
+              hints: [
+                "Cepat rambat gelombang (v) menghubungkan panjang gelombang (λ) dan frekuensi (f).",
+                "Gunakan persamaan v = λ × f."
+              ],
+              explanation: "Cepat rambat gelombang dihitung dengan rumus v = λ × f = 2 m × 4 Hz = 8 m/s."
+            },
+            {
+              id: "L2Q5",
+              type: "slider_predict",
+              cognitive: "Menerapkan",
+              visual: "rope_wave_sim",
+              sliderConfig: {
+                label: "Ubah Frekuensi Tangan (f) dengan Cepat Rambat Tetap v = 12 m/s",
+                min: 2,
+                max: 6,
+                step: 1,
+                initial: 3,
+                targetValue: 6,
+                unit: "Hz"
+              },
+              prompt: "Geser frekuensi menjadi 6 Hz! Pada tali dengan cepat rambat tetap v = 12 m/s, jika frekuensi dinaikkan dari 3 Hz menjadi 6 Hz, bagaimana perubahan panjang gelombangnya (λ)?",
+              options: [
+                "Berkurang menjadi setengahnya (dari 4 m menjadi 2 m)",
+                "Ikut membesar dua kali lipat (menjadi 8 m)",
+                "Tetap 4 m karena menggunakan tali yang sama",
+                "Menjadi nol meter karena bergetar terlalu cepat"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Perhatikan hubungan v = λ × f. Jika nilai v tetap 12 m/s, maka λ = 12 / f.",
+                "Saat f = 3 Hz, λ = 12/3 = 4 m. Coba hitung λ saat f = 6 Hz!"
+              ],
+              explanation: "Pada cepat rambat tetap (v = 12 m/s), λ = v / f. Ketika frekuensi digandakan dari 3 Hz menjadi 6 Hz, panjang gelombang menyusut setengahnya dari 4 m menjadi 2 m."
+            },
+            {
+              id: "L2Q6",
+              type: "choice",
+              cognitive: "Memahami",
+              visual: "space_sound",
+              prompt: "Mengapa astronot di ruang hampa luar angkasa tidak dapat mendengar langsung suara benturan meteor tanpa alat komunikasi radio?",
+              options: [
+                "Bunyi termasuk gelombang mekanik yang membutuhkan medium partikel untuk merambat",
+                "Bunyi merambat terlalu lambat di luar angkasa sehingga tidak terdengar",
+                "Gelombang bunyi hanya merambat tegak lurus ke bawah",
+                "Cahaya bintang menghalangi perambatan gelombang bunyi"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Ruang hampa luar angkasa hampir tidak memiliki molekul udara atau gas.",
+                "Bedakan sifat gelombang mekanik (butuh medium) dengan gelombang radio/elektromagnetik."
+              ],
+              explanation: "Bunyi adalah gelombang mekanik yang merambat melalui getaran partikel medium (seperti udara). Di ruang hampa tidak ada medium penghantar getaran bunyi."
+            }
+          ]
+        },
+        {
+          id: 3,
+          code: "TP 4.3",
+          name: "Hutan Prisma & Cermin",
+          subtitle: "Sifat Cahaya: Pemantulan & Pembiasan",
+          biome: "forest",
+          learningGoal: "4.3 Menyelidiki sifat-sifat cahaya (pemantulan dan pembiasan).",
+          introNote: "Di balik kanopi Hutan Prisma, berkas cahaya matahari memantul di cermin embun dan membelok saat masuk ke sungai jernih!",
+          questions: [
+            {
+              id: "L3Q1",
+              type: "choice",
+              cognitive: "Menerapkan",
+              visual: "mirror_angle",
+              prompt: "Seberkas sinar laser mengenai cermin datar dengan membentuk sudut 30° terhadap permukaan cermin (lihat gambar). Berapakah besar sudut pantul (r) yang diukur terhadap garis normal (N)?",
+              options: ["60°", "30°", "90°", "120°"],
+              answerIndex: 0,
+              hints: [
+                "Hati-hati! Sudut datang dan sudut pantul selalu diukur terhadap GARIS NORMAL (N), bukan permukaan cermin.",
+                "Garis normal tegak lurus (90°) terhadap cermin, maka sudut datang i = 90° - 30°."
+              ],
+              explanation: "Sudut datang (i) diukur dari garis normal: i = 90° - 30° = 60°. Menurut hukum pemantulan, sudut pantul (r) sama dengan sudut datang (i), jadi r = 60°."
+            },
+            {
+              id: "L3Q2",
+              type: "slider_predict",
+              cognitive: "Memahami",
+              visual: "refraction_sim",
+              sliderConfig: {
+                label: "Atur Sudut Datang (i) Sinar dari Udara menuju Air",
+                min: 15,
+                max: 60,
+                step: 15,
+                initial: 30,
+                targetValue: 45,
+                unit: "°"
+              },
+              prompt: "Arahkan sudut datang sinar senter dari udara ke air menjadi 45°! Ketika sinar memasuki air yang lebih rapat secara optik daripada udara, bagaimanakah arah pembiasannya?",
+              options: [
+                "Membelok mendekati garis normal (sudut bias < 45°) karena kelajuan cahaya melambat di air",
+                "Membelok menjauhi garis normal (sudut bias > 45°) karena air lebih berat",
+                "Diteruskan lurus tepat 45° tanpa membelok sedikit pun",
+                "Dipantulkan seluruhnya ke udara tanpa menembus permukaan air"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Air memiliki kerapatan optik lebih tinggi daripada udara, sehingga laju cahaya berkurang.",
+                "Aturan pembiasan: cahaya dari medium kurang rapat ke lebih rapat dibiaskan MENDEKATI garis normal."
+              ],
+              explanation: "Saat cahaya berpindah dari udara (kurang rapat) ke air (lebih rapat), laju cahaya melambat sehingga sinar dibelokkan mendekati garis normal (sudut bias < sudut datang)."
+            },
+            {
+              id: "L3Q3",
+              type: "true_false",
+              cognitive: "Memahami",
+              visual: "pencil_glass",
+              prompt: "Pernyataan: Pensil yang dicelupkan miring ke dalam gelas berisi air jernih tampak patah atau bengkok akibat peristiwa pemantulan teratur pada permukaan air.",
+              answerBool: false,
+              hints: [
+                "Sinar cahaya dari bagian pensil di dalam air keluar menembus batas air-udara menuju mata kita.",
+                "Peristiwa pembelokan cahaya akibat perbedaan medium disebut pembiasan (refraksi)."
+              ],
+              explanation: "SALAH. Pensil tampak patah dan dasar kolam tampak lebih dangkal merupakan contoh nyata PEMBIASAN cahaya (refraksi) dari air menuju udara, bukan pemantulan."
+            },
+            {
+              id: "L3Q4",
+              type: "drag_match",
+              cognitive: "Memahami",
+              visual: "mirrors_daily",
+              prompt: "Pasangkan jenis cermin atau pemantulan di sebelah kiri dengan penerapan dan sifatnya yang sesuai!",
+              pairs: [
+                { id: "m1", left: "Cermin Cembung", right: "Kaca spion (bayangan maya, tegak, diperkecil)" },
+                { id: "m2", left: "Cermin Cekung", right: "Reflektor senter (mengumpulkan berkas sinar)" },
+                { id: "m3", left: "Cermin Datar", right: "Cermin rias (bayangan maya, tegak, sama besar)" },
+                { id: "m4", left: "Pemantulan Baur", right: "Pantulan di dinding kasar agar ruang terang merata" }
+              ],
+              hints: [
+                "Kaca spion kendaraan perlu menangkap sudut pandang luas dengan bayangan diperkecil.",
+                "Cermin cekung bersifat konvergen (mengumpulkan sinar), cocok untuk lampu senter."
+              ],
+              explanation: "Cermin cembung (spion) menyebarkan sinar agar sudut pandang luas; cermin cekung (reflektor) mengumpulkan sinar; cermin datar sama besar; pemantulan baur terjadi di permukaan kasar."
+            },
+            {
+              id: "L3Q5",
+              type: "numeric_input",
+              cognitive: "Menerapkan",
+              visual: "flat_mirror_dist",
+              prompt: "Kamu berdiri tepat 1,5 meter di depan sebuah cermin datar besar. Berapakah jarak antara dirimu dengan bayanganmu di dalam cermin?",
+              unit: "meter",
+              acceptedAnswers: ["3", "3.0", "3,0"],
+              hints: [
+                "Pada cermin datar, jarak bayangan ke cermin selalu sama dengan jarak benda ke cermin.",
+                "Yang ditanyakan adalah jarak dari DIRIMU ke BAYANGANMU (1,5 m + 1,5 m)."
+              ],
+              explanation: "Jarak bayangan di belakang cermin = jarak benda ke cermin = 1,5 m. Jadi jarak antara kamu dan bayanganmu adalah 1,5 m + 1,5 m = 3 meter."
+            },
+            {
+              id: "L3Q6",
+              type: "choice",
+              cognitive: "Mengingat",
+              visual: "concave_flash",
+              prompt: "Mengapa cermin cekung dipilih sebagai reflektor di bagian belakang lampu senter atau lampu utama mobil?",
+              options: [
+                "Bersifat konvergen (mengumpulkan dan memfokuskan berkas sinar)",
+                "Bersifat divergen (menyebarkan cahaya ke belakang lampu)",
+                "Menyerap sebagian besar panas dan cahaya lampu",
+                "Membiaskan cahaya agar membentuk pelangi"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Lampu senter membutuhkan sorot sinar yang terkumpul jauh ke depan.",
+                "Istilah ilmiah untuk sifat mengumpulkan sinar adalah konvergen."
+              ],
+              explanation: "Cermin cekung bersifat konvergen (mengumpulkan sinar). Bila sumber cahaya diletakkan di titik fokusnya, sinar pantul menjadi sejajar dan terang terarah."
+            }
+          ]
+        },
+        {
+          id: 4,
+          code: "TP 4.4",
+          name: "Menara Observatorium",
+          subtitle: "Cara Kerja Alat Optik Sederhana",
+          biome: "observatory",
+          learningGoal: "4.4 Menjelaskan cara kerja alat optik sederhana.",
+          introNote: "Puncak petualangan! Di Menara Observatorium, kita membongkar cara kerja mata, lup, mikroskop, kamera, dan periskop.",
+          questions: [
+            {
+              id: "L4Q1",
+              type: "choice",
+              cognitive: "Memahami",
+              visual: "human_eye",
+              prompt: "Pada mata manusia yang normal, kornea dan lensa mata memfokuskan cahaya agar jatuh tepat di retina. Bagaimanakah sifat bayangan optis yang terbentuk di permukaan retina?",
+              options: [
+                "Nyata, terbalik, dan diperkecil",
+                "Maya, tegak, dan diperkecil",
+                "Nyata, tegak, dan sama besar",
+                "Maya, terbalik, dan diperbesar"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Retina berfungsi seperti layar penangkap gambar, jadi bayangan harus bersifat nyata.",
+                "Lensa mata adalah lensa cembung; bayangan yang ditangkap layar selalu terbalik lalu ditafsirkan tegak oleh otak."
+              ],
+              explanation: "Lensa mata (cembung) membentuk bayangan nyata, terbalik, dan diperkecil tepat di retina. Saraf optik kemudian meneruskan sinyal ke otak sehingga kita melihat benda tegak."
+            },
+            {
+              id: "L4Q2",
+              type: "slider_predict",
+              cognitive: "Menerapkan",
+              visual: "eye_correction_sim",
+              sliderConfig: {
+                label: "Uji Kekuatan Lensa Kacamata (Dioptri) pada Mata Miopi",
+                min: -3,
+                max: 3,
+                step: 1,
+                initial: 0,
+                targetValue: -2,
+                unit: "D"
+              },
+              prompt: "Geser lensa kacamata hingga fokus jatuh tepat di retina (uji nilai negatif -2 D)! Penderita miopi (rabun jauh) bayangannya jatuh di depan retina. Lensa apakah yang digunakan untuk menolongnya?",
+              options: [
+                "Lensa cekung (negatif / divergen) agar sinar sedikit disebarkan sebelum masuk mata",
+                "Lensa cembung (positif / konvergen) agar sinar berkumpul lebih cepat",
+                "Cermin datar agar cahaya dipantulkan kembali",
+                "Kaca jendela datar tanpa kelengkungan"
+              ],
+              answerIndex: 0,
+              hints: [
+                "Pada miopi, fokus jatuh terlalu cepat di depan retina sehingga perlu digeser mundur ke belakang.",
+                "Lensa cekung (bertanda negatif) bersifat menyebarkan sinar (divergen) untuk memundurkan titik fokus."
+              ],
+              explanation: "Miopi (rabun jauh) ditolong menggunakan lensa cekung (negatif) yang bersifat divergen, sehingga titik fokus bergeser mundur tepat ke retina."
+            },
+            {
+              id: "L4Q3",
+              type: "true_false",
+              cognitive: "Memahami",
+              visual: "lup_bug",
+              prompt: "Pernyataan: Saat menggunakan lup (kaca pembesar) untuk mengamati semut kecil, semut harus diletakkan di antara titik fokus (F) dan pusat lensa cembung agar menghasilkan bayangan maya, tegak, dan diperbesar.",
+              answerBool: true,
+              hints: [
+                "Saat membaca dengan lup, kamu melihat bayangan tegak langsung melalui lensa.",
+                "Pada lensa cembung, bayangan maya-tegak-diperbesar hanya terjadi jika benda berada di ruang I (jarak benda < jarak fokus)."
+              ],
+              explanation: "BENAR. Lup memakai satu lensa cembung. Dengan meletakkan benda di antara O dan F (s < f), mata melihat bayangan maya, tegak, dan diperbesar."
+            },
+            {
+              id: "L4Q4",
+              type: "drag_match",
+              cognitive: "Memahami",
+              visual: "optical_tools",
+              prompt: "Pasangkan alat optik atau bagiannya di sebelah kiri dengan prinsip kerjanya yang tepat!",
+              pairs: [
+                { id: "o1", left: "Periskop Kapal Selam", right: "2 cermin datar 45° (memantulkan cahaya)" },
+                { id: "o2", left: "Mikroskop", right: "2 lensa cembung (lensa objektif & okuler)" },
+                { id: "o3", left: "Diafragma Kamera", right: "Mengatur banyaknya cahaya masuk (seperti iris)" },
+                { id: "o4", left: "Kacamata Hipermetropi", right: "Lensa cembung untuk bayangan di belakang retina" }
+              ],
+              hints: [
+                "Periskop bekerja berdasarkan pemantulan cahaya menggunakan dua cermin datar.",
+                "Mikroskop menggunakan dua lensa cembung untuk perbesaran bertingkat."
+              ],
+              explanation: "Periskop memakai 2 cermin datar 45°, mikroskop memakai lensa objektif & okuler cembung, diafragma kamera analog dengan iris mata, dan hipermetropi memakai lensa cembung."
+            },
+            {
+              id: "L4Q5",
+              type: "choice",
+              cognitive: "Menerapkan",
+              visual: "periscope_angle",
+              prompt: "Siswa SMPN 10 Jember membuat periskop sederhana dari kardus dan dua cermin datar. Berapakah sudut kemiringan pemasangan cermin terhadap dinding tabung agar dapat melihat benda di balik tembok?",
+              options: ["45°", "30°", "90°", "180°"],
+              answerIndex: 0,
+              hints: [
+                "Cahaya datang mendatar harus dibelokkan tepat tegak lurus (90°) turun ke bawah tabung.",
+                "Agar sudut datang + sudut pantul = 90°, maka sudut masing-masing adalah 45°."
+              ],
+              explanation: "Cermin dipasang miring 45° sehingga sinar datang mendatar mengenai cermin dengan sudut datang 45° dan dipantulkan 45° (total belokan 90° turun ke cermin bawah)."
+            },
+            {
+              id: "L4Q6",
+              type: "numeric_input",
+              cognitive: "Menerapkan",
+              visual: "microscope_zoom",
+              prompt: "Sebuah mikroskop memiliki lensa objektif dengan perbesaran 10 kali dan lensa okuler dengan perbesaran 5 kali. Berapakah perbesaran total bayangan yang diamati?",
+              unit: "kali",
+              acceptedAnswers: ["50", "50x", "50 kali"],
+              hints: [
+                "Bayangan dari lensa objektif diperbesar lagi oleh lensa okuler secara berantai.",
+                "Perbesaran total mikroskop = perbesaran objektif × perbesaran okuler."
+              ],
+              explanation: "Perbesaran total mikroskop adalah hasil perkalian kedua lensa: M_total = M_obj × M_ok = 10 × 5 = 50 kali (bukan dijumlahkan 10 + 5)."
+            }
+          ]
+        }
+      ]
+    };
+
+    /* =======================================================================
+       BAGIAN 2: MANAJEMEN STATE & PENYIMPANAN LOKAL (AUTOSAVE AMAN try/catch)
+       ======================================================================= */
+    const DEFAULT_STATE = () => ({
+      screen: "WELCOME", // WELCOME | MAP | PLAYING | LEVEL_SUMMARY | FINAL_REPORT
+      playerName: "",
+      playerClass: "8A",
+      score: 0,
+      levelStartScore: 0,
+      currentLevelId: 1,
+      unlockedLevel: 1,
+      lives: GAME_CONFIG.maxLives,
+      streak: 0,
+      maxStreak: 0,
+      badges: [],
+      levelResults: {}, // { 1: { stars: 3, correct: 6, total: 6, passed: true } }
+      history: [],      // Riwayat jawaban terbaru per soal (untuk laporan & konsep diulang)
+      activeQueue: [],  // Urutan soal teracak untuk level berjalan
+      activeIndex: 0,
+      questionStartTime: Date.now(),
+      hintLevelUsed: 0,
+      answeredCurrent: false,
+      lastFeedback: null,
+      matchSelectionLeft: null,
+      matchAssignments: {}, // { slotIndex: leftId }
+      sliderValue: null
+    });
+
+    let gameState = DEFAULT_STATE();
+    let isMuted = false;
+    let isMusicEnabled = true;
+    let audioCtx = null;
+    let lastShownBadgeCount = 0;
+
+    function safeGetStorage(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Abaikan jika penyimpanan dibatasi browser/mode privat
+      }
+    }
+
+    function saveGame() {
+      safeSetStorage(GAME_CONFIG.storageKeyState, gameState);
+    }
+
+    function loadLeaderboard() {
+      const data = safeGetStorage(GAME_CONFIG.storageKeyScores);
+      return Array.isArray(data) ? data : [];
+    }
+
+    function saveLeaderboardScore() {
+      if (!gameState.playerName.trim()) return;
+      const list = loadLeaderboard();
+      const entry = {
+        name: gameState.playerName.trim(),
+        kelas: gameState.playerClass.trim() || "8",
+        score: gameState.score,
+        stars: getTotalStars(),
+        date: new Date().toLocaleDateString("id-ID")
+      };
+      // Hindari duplikasi persis di sesi yang sama dengan memperbarui jika nama+skor lebih tinggi
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score || b.stars - a.stars);
+      const top5 = list.slice(0, GAME_CONFIG.leaderboardLimit);
+      safeSetStorage(GAME_CONFIG.storageKeyScores, top5);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =======================================================================
+       BAGIAN 3: EFEK SUARA WEBAUDIO & KONFETI (RINGAN + BISUABLE)
+       ======================================================================= */
+    function playSound(kind) {
+      if (isMuted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playTone = (freq, startOffset, duration, type = "square", gainVal = 0.06) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(gainVal, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration);
+        };
+
+        if (kind === "click") {
+          playTone(520, 0, 0.06, "triangle", 0.05);
+        } else if (kind === "correct") {
+          playTone(523.25, 0, 0.09, "triangle", 0.08);
+          playTone(659.25, 0.08, 0.14, "triangle", 0.08);
+        } else if (kind === "wrong") {
+          playTone(260, 0, 0.12, "sawtooth", 0.05);
+          playTone(196, 0.1, 0.16, "sawtooth", 0.05);
+        } else if (kind === "levelup") {
+          playTone(523.25, 0, 0.1, "triangle", 0.08);
+          playTone(659.25, 0.1, 0.1, "triangle", 0.08);
+          playTone(783.99, 0.2, 0.1, "triangle", 0.08);
+          playTone(1046.5, 0.3, 0.28, "triangle", 0.09);
+        } else if (kind === "badge") {
+          playTone(659.25, 0, 0.08, "sine", 0.08);
+          playTone(880, 0.08, 0.18, "sine", 0.09);
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function getBgmElement() {
+      return document.getElementById("bgm-audio");
+    }
+
+    function updateAudioControlsUI() {
+      const muteBtn = document.getElementById("btn-mute");
+      const musicBtn = document.getElementById("btn-music");
+      if (muteBtn) {
+        muteBtn.setAttribute("aria-pressed", String(isMuted));
+        muteBtn.textContent = isMuted ? "🔇 Bisukan" : "🔊 Suara";
+      }
+      if (musicBtn) {
+        musicBtn.setAttribute("aria-pressed", String(isMusicEnabled && !isMuted));
+        musicBtn.textContent = (isMusicEnabled && !isMuted) ? "🎵 Musik" : "🎵 Jeda";
+      }
+    }
+
+    function syncBacksound() {
+      const bgm = getBgmElement();
+      if (!bgm) return;
+      if (bgm.getAttribute("src") !== GAME_CONFIG.backsoundUrl) {
+        bgm.setAttribute("src", GAME_CONFIG.backsoundUrl);
+      }
+      bgm.loop = true;
+      bgm.volume = 0.35;
+
+      const isAdventureActive = ["MAP", "PLAYING", "LEVEL_SUMMARY"].includes(gameState.screen);
+      if (isAdventureActive && isMusicEnabled && !isMuted) {
+        const playPromise = bgm.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Browser menunggu interaksi pengguna sebelum memutar audio
+          });
+        }
+      } else {
+        bgm.pause();
+        if (gameState.screen === "WELCOME" || gameState.screen === "FINAL_REPORT") {
+          bgm.currentTime = 0;
+        }
+      }
+      updateAudioControlsUI();
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#16a34a", "#0284c7", "#f59e0b", "#ef4444", "#22c55e"];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        size: 7 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+          ctx.restore();
+        });
+        if (frames < 110) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* =======================================================================
+       BAGIAN 4: PEMANDU SAINS UMOY SOESY & ILUSTRASI SVG / SIMULASI INTERAKTIF
+       ======================================================================= */
+    function renderGuideAvatar() {
+      const box = document.getElementById("mascot-avatar-box");
+      if (!box) return;
+      const nameLabel = document.getElementById("guide-name-label");
+      if (nameLabel) {
+        nameLabel.textContent = `${GAME_CONFIG.guideName.toUpperCase()} · PEMANDU SAINS`;
+      }
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = GAME_CONFIG.guidePhoto;
+      img.alt = `${GAME_CONFIG.guideName} - Pemandu Sains`;
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => {
+        box.innerHTML = `<svg viewBox="0 0 64 64" width="66" height="66" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="#fef3c7"/><circle cx="32" cy="26" r="12" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/><path d="M16 56 Q32 40 48 56" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/></svg>`;
+      };
+      box.appendChild(img);
+    }
+
+    function setMascot(text, mood = "happy") {
+      document.getElementById("mascot-message").textContent = text;
+      const box = document.getElementById("mascot-avatar-box");
+      if (box) {
+        box.style.borderColor = mood === "cheer" ? "var(--emerald-dark)" : mood === "oops" ? "var(--coral)" : "var(--border)";
+      }
+    }
+
+    function renderBiomeBanner(biome) {
+      if (biome === "valley") {
+        return `<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="90" fill="#bae6fd"/>
+          <circle cx="270" cy="24" r="14" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+          <path d="M0 70 Q70 38 150 65 T320 58 L320 90 L0 90 Z" fill="#4ade80" stroke="#0f172a" stroke-width="2"/>
+          <line x1="160" y1="6" x2="188" y2="48" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="188" cy="48" r="9" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M132 48 Q160 60 188 48" fill="none" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="2"/>
+        </svg>`;
+      }
+      if (biome === "coast") {
+        return `<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="90" fill="#e0f2fe"/>
+          <rect x="0" y="64" width="320" height="26" fill="#fde68a"/>
+          <path d="M0 54 Q30 38 60 54 T120 54 T180 54 T240 54 T300 54 L320 54 L320 90 L0 90 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="145,42 175,42 169,50 151,50" fill="#dc2626" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="160,22 160,42 173,37" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        </svg>`;
+      }
+      if (biome === "forest") {
+        return `<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="90" fill="#dcfce7"/>
+          <polygon points="40,78 65,24 90,78" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="230,78 258,20 286,78" fill="#15803d" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="135,68 160,22 185,68" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="80" y1="45" x2="147" y2="45" stroke="#f59e0b" stroke-width="3.5"/>
+          <line x1="173" y1="45" x2="232" y2="36" stroke="#ef4444" stroke-width="2.5"/>
+          <line x1="173" y1="47" x2="232" y2="54" stroke="#0284c7" stroke-width="2.5"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="90" fill="#e0f2fe"/>
+        <rect x="128" y="34" width="64" height="56" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+        <path d="M124 34 A36 28 0 0 1 196 34 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+        <line x1="176" y1="22" x2="214" y2="8" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="248" cy="22" r="10" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+      </svg>`;
+    }
+
+    function renderQuestionVisual(q, sliderVal) {
+      const v = q.visual;
+      if (v === "pendulum_motion") {
+        return `<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg">
+          <rect x="110" y="10" width="200" height="12" rx="3" fill="#78350f" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="210" y1="22" x2="210" y2="128" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="2"/>
+          <line x1="210" y1="22" x2="115" y2="112" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="210" y1="22" x2="305" y2="112" stroke="#0f172a" stroke-dasharray="4 4" stroke-width="2"/>
+          <path d="M120 124 Q210 154 300 124" fill="none" stroke="#0284c7" stroke-width="3"/>
+          <circle cx="115" cy="112" r="14" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="210" cy="128" r="12" fill="#e2e8f0" stroke="#0f172a" stroke-dasharray="3 2" stroke-width="2"/>
+          <circle cx="305" cy="112" r="12" fill="#fde68a" stroke="#0f172a" stroke-dasharray="3 2" stroke-width="2"/>
+          <text x="115" y="156" text-anchor="middle" font-weight="800" font-size="14" fill="#0f172a">A</text>
+          <text x="210" y="166" text-anchor="middle" font-weight="800" font-size="14" fill="#0f172a">B (Setimbang)</text>
+          <text x="305" y="156" text-anchor="middle" font-weight="800" font-size="14" fill="#0f172a">C</text>
+        </svg>`;
+      }
+
+      if (v === "pendulum_sim") {
+        const amp = Number(sliderVal ?? q.sliderConfig.initial);
+        const pxShift = amp * 9;
+        return `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="100" y="10" width="220" height="12" rx="3" fill="#78350f" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="210" y1="22" x2="210" y2="128" stroke="#64748b" stroke-dasharray="4 4" stroke-width="2"/>
+          <line x1="210" y1="22" x2="${210 - pxShift}" y2="115" stroke="#0f172a" stroke-width="3"/>
+          <line x1="210" y1="22" x2="${210 + pxShift}" y2="115" stroke="#0284c7" stroke-dasharray="4 3" stroke-width="2"/>
+          <circle cx="${210 - pxShift}" cy="115" r="13" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="210" cy="128" r="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="${210 + pxShift}" cy="115" r="11" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+          <line x1="${210 - pxShift}" y1="150" x2="210" y2="150" stroke="#dc2626" stroke-width="3"/>
+          <text x="${210 - pxShift / 2}" y="170" text-anchor="middle" font-weight="800" font-size="13" fill="#dc2626">A = ${amp} cm</text>
+          <text x="${210 - pxShift}" y="143" text-anchor="middle" font-weight="800" font-size="12">A</text>
+          <text x="210" y="152" text-anchor="middle" font-weight="800" font-size="12">B</text>
+          <text x="${210 + pxShift}" y="143" text-anchor="middle" font-weight="800" font-size="12">C</text>
+        </svg>`;
+      }
+
+      if (v === "transverse_diagram") {
+        return `<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="85" x2="390" y2="85" stroke="#64748b" stroke-dasharray="5 4" stroke-width="2"/>
+          <!-- 2 Gelombang Penuh: 2 Bukit & 2 Lembah -->
+          <path d="M40 85 Q82 20 125 85 T210 85 T295 85 T380 85" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="82" y="34" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">Bukit 1</text>
+          <text x="167" y="142" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">Lembah 1</text>
+          <text x="252" y="34" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">Bukit 2</text>
+          <text x="337" y="142" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">Lembah 2</text>
+          <line x1="40" y1="162" x2="380" y2="162" stroke="#16a34a" stroke-width="3"/>
+          <text x="210" y="157" text-anchor="middle" font-weight="800" font-size="13" fill="#15803d">Panjang Total = 12 meter</text>
+        </svg>`;
+      }
+
+      if (v === "rope_wave_sim") {
+        const freq = Number(sliderVal ?? q.sliderConfig.initial);
+        const lambda = (12 / freq).toFixed(1).replace(".0", "");
+        const cycles = freq;
+        const startX = 35;
+        const width = 350;
+        let pathD = `M ${startX} 85`;
+        for (let i = 0; i <= 140; i++) {
+          const x = startX + (width * i) / 140;
+          const y = 85 - 40 * Math.sin((i / 140) * Math.PI * 2 * cycles);
+          pathD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        return `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="85" x2="395" y2="85" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="2"/>
+          <path d="${pathD}" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="35" cy="85" r="8" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+          <rect x="20" y="140" width="380" height="24" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="156" text-anchor="middle" font-weight="800" font-size="12.5" fill="#0f172a">v = 12 m/s · Frekuensi f = ${freq} Hz → Panjang gelombang λ = ${lambda} m</text>
+        </svg>`;
+      }
+
+      if (v === "mirror_angle") {
+        return `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cermin Datar -->
+          <rect x="60" y="145" width="300" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+          <!-- Garis Normal -->
+          <line x1="210" y1="20" x2="210" y2="145" stroke="#0f172a" stroke-dasharray="6 4" stroke-width="2"/>
+          <text x="210" y="15" text-anchor="middle" font-weight="800" font-size="12" fill="#0f172a">Garis Normal (N) · 90°</text>
+          <!-- Sinar Datang (30 deg dari cermin = 60 deg dari normal) -->
+          <line x1="78" y1="68" x2="210" y2="145" stroke="#dc2626" stroke-width="3.5"/>
+          <polygon points="145,107 132,106 138,96" fill="#dc2626"/>
+          <!-- Sinar Pantul -->
+          <line x1="210" y1="145" x2="342" y2="68" stroke="#0284c7" stroke-width="3.5"/>
+          <polygon points="282,103 269,104 275,114" fill="#0284c7"/>
+          <text x="122" y="138" font-weight="800" font-size="13" fill="#dc2626">30° (ke cermin)</text>
+          <text x="242" y="96" font-weight="800" font-size="13" fill="#0284c7">r = ?</text>
+        </svg>`;
+      }
+
+      if (v === "refraction_sim") {
+        const angleDeg = Number(sliderVal ?? q.sliderConfig.initial);
+        const radI = (angleDeg * Math.PI) / 180;
+        const radR = Math.asin(Math.sin(radI) / 1.33); // Indeks bias air n = 1.33
+        const angleR = Math.round((radR * 180) / Math.PI);
+        const x1 = 210 - Math.sin(radI) * 95;
+        const y1 = 92 - Math.cos(radI) * 80;
+        const x2 = 210 + Math.sin(radR) * 95;
+        const y2 = 92 + Math.cos(radR) * 80;
+        return `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="12" width="380" height="80" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+          <rect x="20" y="92" width="380" height="82" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/>
+          <text x="34" y="32" font-weight="800" font-size="12" fill="#475569">UDARA (Kurang Rapat)</text>
+          <text x="34" y="162" font-weight="800" font-size="12" fill="#0369a1">AIR (Lebih Rapat)</text>
+          <line x1="210" y1="16" x2="210" y2="170" stroke="#0f172a" stroke-dasharray="5 4" stroke-width="2"/>
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="210" y2="92" stroke="#f59e0b" stroke-width="4"/>
+          <line x1="210" y1="92" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#dc2626" stroke-width="4"/>
+          <text x="295" y="34" font-weight="800" font-size="12.5" fill="#b45309">Sudut datang i = ${angleDeg}°</text>
+          <text x="295" y="158" font-weight="800" font-size="12.5" fill="#dc2626">Sudut bias r = ${angleR}°</text>
+        </svg>`;
+      }
+
+      if (v === "eye_correction_sim") {
+        const diopter = Number(sliderVal ?? q.sliderConfig.initial);
+        // Pada diopter 0 (tanpa koreksi miopi), fokus jatuh di depan retina (x = 265)
+        // Diopter -2 membawa fokus tepat di retina (x = 325)
+        const focusX = Math.min(350, Math.max(245, 265 - diopter * 30));
+        const statusText = Math.abs(focusX - 325) <= 6 ? "TEPAT DI RETINA (Fokus Jelas!)" : focusX < 325 ? "DI DEPAN RETINA (Buram)" : "DI BELAKANG RETINA (Buram)";
+        return `<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lensa Kacamata -->
+          <rect x="92" y="45" width="12" height="90" rx="4" fill="${diopter === 0 ? '#e2e8f0' : '#bae6fd'}" stroke="#0f172a" stroke-width="2"/>
+          <text x="98" y="36" text-anchor="middle" font-weight="800" font-size="11">${diopter === 0 ? 'Tanpa Lensa' : diopter < 0 ? 'Cekung (' + diopter + ' D)' : 'Cembung (+' + diopter + ' D)'}</text>
+          <!-- Bola Mata -->
+          <ellipse cx="250" cy="90" rx="85" ry="62" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+          <!-- Lensa Mata -->
+          <ellipse cx="178" cy="90" rx="10" ry="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <!-- Retina -->
+          <path d="M320 42 A62 62 0 0 1 320 138" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <text x="352" y="94" font-weight="800" font-size="12" fill="#dc2626">Retina</text>
+          <!-- Sinar Sejajar -->
+          <line x1="25" y1="68" x2="178" y2="68" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="25" y1="112" x2="178" y2="112" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="178" y1="68" x2="${focusX}" y2="90" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="178" y1="112" x2="${focusX}" y2="90" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="${focusX}" cy="90" r="5" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="210" y="174" text-anchor="middle" font-weight="800" font-size="12.5" fill="#0f172a">Titik Fokus: ${statusText}</text>
+        </svg>`;
+      }
+
+      if (v === "human_eye") {
+        return `<svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,125 40,55 56,55 48,40 32,55 40,55" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+          <text x="40" y="144" text-anchor="middle" font-weight="800" font-size="12">Benda</text>
+          <ellipse cx="260" cy="85" rx="95" ry="60" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+          <ellipse cx="182" cy="85" rx="11" ry="34" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <path d="M342 42 A58 58 0 0 1 342 128" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <line x1="48" y1="45" x2="182" y2="68" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="182" y1="68" x2="342" y2="105" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="48" y1="45" x2="342" y2="105" stroke="#0284c7" stroke-dasharray="4 3" stroke-width="2"/>
+          <text x="342" y="156" text-anchor="middle" font-weight="800" font-size="12" fill="#dc2626">Bayangan di Retina?</text>
+        </svg>`;
+      }
+
+      if (v === "periscope_angle") {
+        return `<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 28 L250 28 L250 145 L330 145 L330 118 L280 118 L280 56 L120 56 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="3"/>
+          <line x1="252" y1="28" x2="280" y2="56" stroke="#0284c7" stroke-width="5"/>
+          <line x1="252" y1="118" x2="280" y2="145" stroke="#0284c7" stroke-width="5"/>
+          <path d="M85 42 L266 42 L266 132 L350 132" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 3"/>
+          <text x="195" y="20" font-weight="800" font-size="12" fill="#0f172a">Sinar masuk mendatar</text>
+          <text x="295" y="45" font-weight="800" font-size="12.5" fill="#0369a1">Sudut cermin = ?</text>
+          <text x="355" y="136" font-weight="800" font-size="12" fill="#0f172a">Mata</text>
+        </svg>`;
+      }
+
+      // Visual default yang bersih & kontekstual untuk soal lainnya
+      const labelMap = {
+        guitar_string: "Simulasi Senar Gitar: f = n / t",
+        swing_park: "Simulasi Ayunan Taman: T = 1 / f",
+        pendulum_mass: "Uji Bandul: Massa Berbeda, Panjang Tali Sama",
+        wave_terms: "Istilah Pokok Getaran",
+        boat_wave: "Perahu Mengapung di Atas Ombak Pantai",
+        wave_types: "Klasifikasi Gelombang Alam",
+        lake_wave: "Gelombang Permukaan Danau: v = λ × f",
+        space_sound: "Ruang Hampa vs Medium Udara",
+        pencil_glass: "Pensil di Dalam Gelas Berisi Air",
+        mirrors_daily: "Cermin Datar, Cekung, Cembung & Baur",
+        flat_mirror_dist: "Jarak Benda & Bayangan pada Cermin Datar",
+        concave_flash: "Reflektor Lampu Senter",
+        lup_bug: "Mengamati Semut Menggunakan Lup (s < f)",
+        optical_tools: "Prinsip Kerja Alat Optik",
+        microscope_zoom: "Perbesaran Total Mikroskop: M_obj × M_ok"
+      };
+      return `<svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="404" height="94" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="54" cy="55" r="24" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <path d="M40 55 Q47 40 54 55 T68 55" fill="none" stroke="#0284c7" stroke-width="3"/>
+        <text x="95" y="50" font-weight="800" font-size="14" fill="#0f172a">${escapeHtml(labelMap[v] || "Laboratorium Sains Virtual")}</text>
+        <text x="95" y="72" font-weight="600" font-size="12" fill="#475569">Amati informasi pada soal & gunakan petunjuk jika ragu.</text>
+      </svg>`;
+    }
+
+    /* =======================================================================
+       BAGIAN 5: HELPER GAMIFIKASI, LENCANA, & SKOR
+       ======================================================================= */
+    function getStreakMultiplier(streakCount) {
+      for (const rule of GAME_CONFIG.streakMultipliers) {
+        if (streakCount >= rule.minStreak) return rule.multiplier;
+      }
+      return 1;
+    }
+
+    function getSpeedBonus(secondsElapsed, hintUsed) {
+      if (hintUsed >= 2) return 0; // Petunjuk 2 menghilangkan bonus kecepatan, poin dasar +10 tetap utuh!
+      let bonus = 0;
+      for (const rule of GAME_CONFIG.speedBonusRules) {
+        if (secondsElapsed <= rule.maxSeconds) {
+          bonus = rule.bonus;
+          break;
+        }
+      }
+      if (hintUsed === 1) {
+        bonus = Math.min(bonus, 2); // Petunjuk 1 membatasi bonus kecepatan maksimal +2
+      }
+      return bonus;
+    }
+
+    function getTotalStars() {
+      return Object.values(gameState.levelResults).reduce((sum, r) => sum + (r.stars || 0), 0);
+    }
+
+    function unlockBadge(badgeId) {
+      if (!gameState.badges.includes(badgeId)) {
+        gameState.badges.push(badgeId);
+        const badge = GAME_CONFIG.badges.find(b => b.id === badgeId);
+        if (badge) {
+          showBadgeToast(badge);
+          playSound("badge");
+        }
+      }
+    }
+
+    function showBadgeToast(badge) {
+      const el = document.getElementById("badge-toast");
+      el.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.8rem;">${badge.icon}</span>
+          <div>
+            <div style="font-family:var(--font-pixel); font-size:0.74rem; color:var(--amber);">LENCANA TERBUKA!</div>
+            <div style="font-weight:800; font-size:0.95rem;">${escapeHtml(badge.title)}</div>
+            <div style="font-size:0.8rem; color:var(--ink-muted);">${escapeHtml(badge.desc)}</div>
+          </div>
+        </div>
+      `;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    function updateHUD() {
+      document.getElementById("hud-player").textContent = gameState.playerName || "Penjelajah";
+      document.getElementById("hud-lives").textContent = gameState.lives;
+      const mult = getStreakMultiplier(gameState.streak);
+      const streakEl = document.getElementById("hud-streak");
+      const streakWrap = document.getElementById("hud-streak-wrap");
+      streakEl.textContent = `x${mult}` + (gameState.streak > 0 ? ` (${gameState.streak})` : "");
+      streakWrap.classList.toggle("hud-streak-hot", mult >= 2);
+      document.getElementById("hud-score").textContent = gameState.score;
+
+      const backBtn = document.getElementById("btn-back-map");
+      const restartBtn = document.getElementById("btn-restart");
+      const showNav = gameState.screen !== "WELCOME";
+      backBtn.classList.toggle("hidden", gameState.screen !== "PLAYING" && gameState.screen !== "LEVEL_SUMMARY");
+      restartBtn.classList.toggle("hidden", !showNav);
+    }
+
+    /* =======================================================================
+       BAGIAN 6: MULAI LEVEL, VALIDASI JAWABAN & ANTI-CURANG
+       ======================================================================= */
+    function startLevel(levelId) {
+      const level = GAME_CONFIG.levels.find(l => l.id === levelId);
+      if (!level) return;
+      gameState.screen = "PLAYING";
+      gameState.currentLevelId = levelId;
+      gameState.levelStartScore = gameState.score; // Titik simpan skor untuk mencegah farming saat mengulang level
+      gameState.lives = GAME_CONFIG.maxLives;
+      gameState.activeQueue = shuffleArray(level.questions);
+      gameState.activeIndex = 0;
+      prepareQuestionState();
+      setMascot(`Level ${level.id}: ${level.name}! ${level.introNote}`, "happy");
+      saveGame();
+      render();
+    }
+
+    function prepareQuestionState() {
+      const q = gameState.activeQueue[gameState.activeIndex];
+      gameState.questionStartTime = Date.now();
+      gameState.hintLevelUsed = 0;
+      gameState.answeredCurrent = false;
+      gameState.lastFeedback = null;
+      gameState.matchSelectionLeft = null;
+      gameState.matchAssignments = {};
+      if (q && q.type === "slider_predict") {
+        gameState.sliderValue = q.sliderConfig.initial;
+      } else {
+        gameState.sliderValue = null;
+      }
+      if (q && q.type === "drag_match") {
+        // Acak urutan pilihan sebelah kiri & kanan agar tidak bisa ditebak posisi
+        q._shuffledLeft = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.left })));
+        q._shuffledRight = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
+      }
+    }
+
+    function recordAnswerHistory(q, isCorrect, studentAnswerText, correctAnswerText) {
+      const level = GAME_CONFIG.levels.find(l => l.id === gameState.currentLevelId);
+      // Ganti entri lama jika soal yang sama diulang agar laporan akhir akurat
+      gameState.history = gameState.history.filter(item => item.questionId !== q.id);
+      gameState.history.push({
+        questionId: q.id,
+        levelId: level.id,
+        tpCode: level.code,
+        levelName: level.name,
+        prompt: q.prompt,
+        isCorrect,
+        studentAnswer: studentAnswerText,
+        correctAnswer: correctAnswerText,
+        explanation: q.explanation
+      });
+    }
+
+    function submitAnswer(isCorrect, studentAnswerText, correctAnswerText) {
+      if (gameState.answeredCurrent) return; // Anti-curang: cegah klik ganda
+      gameState.answeredCurrent = true;
+
+      const q = gameState.activeQueue[gameState.activeIndex];
+      const elapsedSec = Math.floor((Date.now() - gameState.questionStartTime) / 1000);
+
+      let earnedPoints = 0;
+      let speedBonus = 0;
+      let multiplier = 1;
+
+      if (isCorrect) {
+        gameState.streak += 1;
+        if (gameState.streak > gameState.maxStreak) gameState.maxStreak = gameState.streak;
+        multiplier = getStreakMultiplier(gameState.streak);
+        speedBonus = getSpeedBonus(elapsedSec, gameState.hintLevelUsed);
+        earnedPoints = (GAME_CONFIG.pointsBase * multiplier) + speedBonus;
+        gameState.score += earnedPoints;
+
+        if (gameState.streak >= 5) unlockBadge("streak5");
+        if (gameState.score >= 350) unlockBadge("kilat");
+
+        playSound("correct");
+        setMascot(`Tepat sekali! Kamu mendapat +${earnedPoints} poin${multiplier > 1 ? ` (Kombo x${multiplier}!)` : ""}.`, "cheer");
+      } else {
+        gameState.streak = 0;
+        gameState.lives = Math.max(0, gameState.lives - 1);
+        playSound("wrong");
+        setMascot(
+          gameState.lives > 0
+            ? `Belum tepat, tidak apa-apa! Pelajari penjelasannya lalu lanjut (${gameState.lives} nyawa tersisa).`
+            : "Nyawa habis pada percobaan ini! Pelajari pembahasannya, lalu kita ulangi level dengan soal teracak.",
+          "oops"
+        );
+      }
+
+      recordAnswerHistory(q, isCorrect, studentAnswerText, correctAnswerText);
+      gameState.lastFeedback = {
+        isCorrect,
+        earnedPoints,
+        speedBonus,
+        multiplier,
+        studentAnswerText,
+        correctAnswerText,
+        explanation: q.explanation
+      };
+
+      saveGame();
+      render();
+    }
+
+    function nextStep() {
+      playSound("click");
+      // Cek apakah nyawa habis
+      if (gameState.lives <= 0) {
+        finishLevel(false);
+        return;
+      }
+      if (gameState.activeIndex + 1 < gameState.activeQueue.length) {
+        gameState.activeIndex += 1;
+        prepareQuestionState();
+        setMascot("Ayo lanjut ke tantangan berikutnya!", "happy");
+        saveGame();
+        render();
+      } else {
+        finishLevel(true);
+      }
+    }
+
+    function finishLevel(completedAllQuestions) {
+      const level = GAME_CONFIG.levels.find(l => l.id === gameState.currentLevelId);
+      const qIds = level.questions.map(q => q.id);
+      const levelRecords = gameState.history.filter(h => qIds.includes(h.questionId));
+      const correctCount = levelRecords.filter(h => h.isCorrect).length;
+      const totalCount = level.questions.length;
+      const percent = Math.round((correctCount / totalCount) * 100);
+      const passed = completedAllQuestions && gameState.lives > 0 && percent >= GAME_CONFIG.passThresholdPercent;
+
+      let stars = 0;
+      if (passed) {
+        stars = percent === 100 ? 3 : percent >= 80 ? 2 : 1;
+        const prev = gameState.levelResults[level.id];
+        gameState.levelResults[level.id] = {
+          stars: Math.max(stars, prev ? prev.stars : 0),
+          correct: correctCount,
+          total: totalCount,
+          percent,
+          passed: true
+        };
+
+        if (level.id === 1) unlockBadge("pemula");
+        if (gameState.lives === GAME_CONFIG.maxLives && correctCount === totalCount) unlockBadge("sempurna");
+
+        if (level.id >= gameState.unlockedLevel && level.id < GAME_CONFIG.levels.length) {
+          gameState.unlockedLevel = level.id + 1;
+        }
+        if (Object.keys(gameState.levelResults).length >= GAME_CONFIG.levels.length) {
+          unlockBadge("tuntas");
+        }
+
+        playSound("levelup");
+        launchConfetti();
+        setMascot(`Hebat! Level ${level.id} (${level.name}) tuntas dengan ${stars} bintang!`, "cheer");
+      } else {
+        // Kembalikan skor ke awal level agar siswa tidak bisa farming poin dengan sengaja kalah
+        gameState.score = gameState.levelStartScore;
+        gameState.streak = 0;
+        setMascot("Jangan menyerah! Ayo ulangi level ini dengan soal yang diacak ulang.", "thinking");
+      }
+
+      gameState.screen = "LEVEL_SUMMARY";
+      gameState.lastLevelSummary = {
+        level,
+        correctCount,
+        totalCount,
+        percent,
+        passed,
+        stars,
+        outOfLives: !completedAllQuestions || gameState.lives <= 0
+      };
+      saveLeaderboardScore();
+      saveGame();
+      render();
+    }
+
+    /* =======================================================================
+       BAGIAN 7: RENDER SETIAP LAYAR
+       ======================================================================= */
+    function render() {
+      updateHUD();
+      syncBacksound();
+      const main = document.getElementById("app-main");
+      if (gameState.screen === "WELCOME") {
+        renderWelcome(main);
+      } else if (gameState.screen === "MAP") {
+        renderMap(main);
+      } else if (gameState.screen === "PLAYING") {
+        renderPlaying(main);
+      } else if (gameState.screen === "LEVEL_SUMMARY") {
+        renderLevelSummary(main);
+      } else if (gameState.screen === "FINAL_REPORT") {
+        renderFinalReport(main);
+      }
+    }
+
+    function renderWelcome(container) {
+      const leaderboard = loadLeaderboard();
+      const hasSavedProgress = Boolean(gameState.playerName && (gameState.score > 0 || Object.keys(gameState.levelResults).length > 0));
+
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="card-3d">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--azure-dark); margin-bottom:6px;">
+              ${escapeHtml(GAME_CONFIG.schoolName)} · ${escapeHtml(GAME_CONFIG.subject)}
+            </div>
+            <h1 class="pixel-title" style="font-size:1.45rem; margin:0 0 10px;">
+              Petualangan Getaran, Gelombang & Cahaya
+            </h1>
+            <p style="margin:0 0 16px; color:var(--ink-muted);">
+              Jelajahi 4 zona alam interaktif sambil bereksperimen dengan simulasi bandul, gelombang tali, pembiasan air, dan alat optik. Jawab tantangan untuk membuka bintang dan lencana ilmuwan!
+            </p>
+
+            <div class="card-3d-soft" style="margin-bottom:16px;">
+              <div class="field-group">
+                <label class="field-label" for="input-player-name">Nama Lengkap Siswa</label>
+                <input id="input-player-name" type="text" class="input-3d" maxlength="40" placeholder="Contoh: Rina Putri Lestari" value="${escapeHtml(gameState.playerName)}" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="input-player-class">Kelas</label>
+                <input id="input-player-class" type="text" class="input-3d" maxlength="12" placeholder="Contoh: 8A" value="${escapeHtml(gameState.playerClass)}" />
+              </div>
+              <p id="welcome-error" style="color:var(--coral); font-weight:700; font-size:0.86rem; margin:8px 0 0;" class="hidden"></p>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="btn-start-adventure" class="btn-3d btn-primary">
+                ▶ ${hasSavedProgress ? "Lanjutkan Petualangan" : "Mulai Petualangan"}
+              </button>
+              ${hasSavedProgress ? `<button type="button" id="btn-fresh-start" class="btn-3d">Mulai Baru</button>` : ""}
+            </div>
+
+            <div style="margin-top:16px; padding-top:12px; border-top:2px dashed #cbd5e1; font-size:0.84rem; color:var(--ink-muted);">
+              Aturan Main: Benar = +10 poin dasar (+ bonus kecepatan & kombo beruntun) · Salah = 0 (tidak minus, 3 nyawa per level) · Ambang lulus level: ${GAME_CONFIG.passThresholdPercent}%.
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card-3d">
+              <h2 class="pixel-title" style="font-size:1rem; margin:0 0 10px;">4 Zona Misi Belajar</h2>
+              <ul style="margin:0; padding-left:18px; display:grid; gap:8px; font-size:0.9rem;">
+                ${GAME_CONFIG.levels.map(l => `
+                  <li><strong>${escapeHtml(l.name)}</strong> (${escapeHtml(l.code)}) — ${escapeHtml(l.subtitle)}</li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <div class="card-3d">
+              <h2 class="pixel-title" style="font-size:1rem; margin:0 0 10px;">Papan Skor Lokal (Top 5)</h2>
+              ${leaderboard.length === 0
+                ? `<p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Belum ada catatan skor di perangkat ini. Jadilah penjelajah pertama!</p>`
+                : `<table class="leaderboard-table">
+                    <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th></tr></thead>
+                    <tbody>
+                      ${leaderboard.map((row, idx) => `
+                        <tr>
+                          <td class="mono-num"><strong>${idx + 1}</strong></td>
+                          <td>${escapeHtml(row.name)}</td>
+                          <td>${escapeHtml(row.kelas)}</td>
+                          <td class="mono-num"><strong>${row.score}</strong></td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      const startAction = () => {
+        const nameInput = document.getElementById("input-player-name").value.trim();
+        const classInput = document.getElementById("input-player-class").value.trim() || "8";
+        const errEl = document.getElementById("welcome-error");
+        if (!nameInput) {
+          errEl.textContent = "Silakan isi nama siswa terlebih dahulu sebelum memulai.";
+          errEl.classList.remove("hidden");
+          document.getElementById("input-player-name").focus();
+          return;
+        }
+        playSound("click");
+        gameState.playerName = nameInput;
+        gameState.playerClass = classInput;
+        gameState.screen = "MAP";
+        saveGame();
+        setMascot(`Halo ${nameInput}! Pilih zona yang sudah terbuka di Peta Petualangan.`, "happy");
+        render();
+      };
+
+      document.getElementById("btn-start-adventure").addEventListener("click", startAction);
+      document.getElementById("input-player-name").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startAction();
+      });
+
+      const freshBtn = document.getElementById("btn-fresh-start");
+      if (freshBtn) {
+        freshBtn.addEventListener("click", () => {
+          openRestartModal();
+        });
+      }
+    }
+
+    function renderMap(container) {
+      const completedCount = Object.values(gameState.levelResults).filter(r => r.passed).length;
+      const allDone = completedCount >= GAME_CONFIG.levels.length;
+
+      container.innerHTML = `
+        <div class="card-3d" style="margin-bottom:18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <h1 class="pixel-title" style="font-size:1.25rem; margin:0 0 4px;">Peta Petualangan Sains</h1>
+              <div style="font-size:0.88rem; color:var(--ink-muted); font-weight:600;">
+                Progres Tuntas: <span class="mono-num">${completedCount}/${GAME_CONFIG.levels.length}</span> Level · Total Bintang: <span class="mono-num">${getTotalStars()}/12</span> ⭐
+              </div>
+            </div>
+            ${allDone || completedCount > 0 ? `
+              <button type="button" id="btn-view-final" class="btn-3d ${allDone ? "btn-primary" : "btn-azure"}">
+                📊 Lihat Laporan & Unduh PDF
+              </button>
+            ` : ""}
+          </div>
+          <div class="progress-track" style="margin-top:12px;">
+            <div class="progress-fill" style="width:${(completedCount / GAME_CONFIG.levels.length) * 100}%"></div>
+          </div>
+        </div>
+
+        <div class="level-grid" style="margin-bottom:20px;">
+          ${GAME_CONFIG.levels.map(level => {
+            const isUnlocked = level.id <= gameState.unlockedLevel;
+            const res = gameState.levelResults[level.id];
+            const stars = res ? res.stars : 0;
+            const starsDisplay = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+
+            return `
+              <article class="level-card ${isUnlocked ? "" : "locked"}">
+                <div class="level-biome-banner">${renderBiomeBanner(level.biome)}</div>
+                <div>
+                  <div class="level-meta">${escapeHtml(level.code)} · ${level.questions.length} Tantangan</div>
+                  <h2 class="pixel-title" style="font-size:1.05rem; margin:4px 0;">
+                    Level ${level.id}: ${escapeHtml(level.name)}
+                  </h2>
+                  <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">${escapeHtml(level.learningGoal)}</p>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:8px; border-top:2px solid #e2e8f0;">
+                  <div class="stars-row" aria-label="${stars} dari 3 bintang">${starsDisplay}</div>
+                  ${isUnlocked
+                    ? `<button type="button" class="btn-3d ${res ? "btn-azure" : "btn-primary"} btn-sm" data-play-level="${level.id}">
+                        ${res ? "Main Ulang" : "Jelajahi →"}
+                       </button>`
+                    : `<span style="font-size:0.84rem; font-weight:800; color:#64748b;">🔒 Selesaikan Level ${level.id - 1}</span>`
+                  }
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card-3d">
+          <h2 class="pixel-title" style="font-size:1rem; margin:0 0 12px;">Koleksi Lencana Penjelajah</h2>
+          <div class="badge-grid">
+            ${GAME_CONFIG.badges.map(b => {
+              const earned = gameState.badges.includes(b.id);
+              return `
+                <div class="badge-card ${earned ? "earned" : "locked"}">
+                  <div style="font-size:1.8rem;">${b.icon}</div>
+                  <div style="font-weight:800; font-size:0.9rem; margin:4px 0;">${escapeHtml(b.title)}</div>
+                  <div style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(b.desc)}</div>
+                  <div style="font-size:0.76rem; font-weight:800; margin-top:6px; color:${earned ? "var(--emerald-dark)" : "#64748b"};">
+                    ${earned ? "✓ Diraih" : "Belum Diraih"}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-play-level]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playSound("click");
+          startLevel(Number(btn.getAttribute("data-play-level")));
+        });
+      });
+
+      const finalBtn = document.getElementById("btn-view-final");
+      if (finalBtn) {
+        finalBtn.addEventListener("click", () => {
+          playSound("click");
+          gameState.screen = "FINAL_REPORT";
+          saveLeaderboardScore();
+          saveGame();
+          render();
+        });
+      }
+    }
+
+    function renderPlaying(container) {
+      const level = GAME_CONFIG.levels.find(l => l.id === gameState.currentLevelId);
+      const q = gameState.activeQueue[gameState.activeIndex];
+      const pct = ((gameState.activeIndex + (gameState.answeredCurrent ? 1 : 0)) / gameState.activeQueue.length) * 100;
+
+      const typeLabelMap = {
+        choice: "Pilihan Ganda",
+        true_false: "Benar / Salah",
+        drag_match: "Seret-Lepas / Ketuk Pasangkan",
+        numeric_input: "Isian Angka",
+        slider_predict: "Simulasi & Prediksi"
+      };
+
+      container.innerHTML = `
+        <div class="card-3d">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="font-size:0.86rem; font-weight:700; color:var(--ink-muted);">
+              Level ${level.id}: ${escapeHtml(level.name)} · ${escapeHtml(typeLabelMap[q.type])} · Level Kognitif: ${escapeHtml(q.cognitive)}
+            </div>
+            <div class="mono-num" style="font-weight:800; font-size:0.9rem;">
+              Tantangan ${gameState.activeIndex + 1} / ${gameState.activeQueue.length}
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-svg-wrap" id="sim-stage">
+              ${renderQuestionVisual(q, gameState.sliderValue)}
+            </div>
+            ${q.type === "slider_predict" ? renderSliderControls(q) : ""}
+          </div>
+
+          <h2 style="font-size:1.12rem; font-weight:800; line-height:1.45; margin:8px 0 6px;">
+            ${escapeHtml(q.prompt)}
+          </h2>
+
+          <!-- Area Interaksi Mekanik Soal -->
+          <div id="challenge-zone">
+            ${renderChallengeBody(q)}
+          </div>
+
+          <!-- Petunjuk Bertingkat -->
+          ${!gameState.answeredCurrent ? renderHintControls(q) : ""}
+
+          <!-- Umpan Balik Penjelasan -->
+          ${gameState.answeredCurrent ? renderFeedbackBox() : ""}
+        </div>
+      `;
+
+      attachPlayingHandlers(q);
+    }
+
+    function renderSliderControls(q) {
+      const cfg = q.sliderConfig;
+      const val = gameState.sliderValue ?? cfg.initial;
+      return `
+        <div class="slider-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <label for="sim-slider" style="font-weight:800; font-size:0.88rem;">${escapeHtml(cfg.label)}</label>
+            <span id="sim-slider-val" class="mono-num" style="font-weight:800; color:var(--azure-dark);">
+              ${val} ${escapeHtml(cfg.unit)}
+            </span>
+          </div>
+          <input id="sim-slider" type="range" class="range-3d" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" value="${val}" ${gameState.answeredCurrent ? "disabled" : ""} />
+          <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--ink-muted); font-weight:700; margin-top:4px;">
+            <span>${cfg.min} ${escapeHtml(cfg.unit)}</span>
+            <span>Target pengamatan: ${cfg.targetValue} ${escapeHtml(cfg.unit)}</span>
+            <span>${cfg.max} ${escapeHtml(cfg.unit)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChallengeBody(q) {
+      if (q.type === "choice" || q.type === "slider_predict") {
+        const letters = ["A", "B", "C", "D"];
+        return `
+          <div class="options-grid">
+            ${q.options.map((opt, idx) => {
+              let cls = "option-btn";
+              if (gameState.answeredCurrent) {
+                if (idx === q.answerIndex) cls += " is-correct";
+                else if (gameState.lastFeedback && opt === gameState.lastFeedback.studentAnswerText) cls += " is-wrong";
+              }
+              return `
+                <button type="button" class="${cls}" data-choice-idx="${idx}" ${gameState.answeredCurrent ? "disabled" : ""}>
+                  <span class="option-key">${letters[idx]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (q.type === "true_false") {
+        const items = [
+          { val: true, label: "BENAR", key: "B" },
+          { val: false, label: "SALAH", key: "S" }
+        ];
+        return `
+          <div class="options-grid">
+            ${items.map(it => {
+              let cls = "option-btn";
+              if (gameState.answeredCurrent) {
+                if (it.val === q.answerBool) cls += " is-correct";
+                else if (gameState.lastFeedback && it.label === gameState.lastFeedback.studentAnswerText) cls += " is-wrong";
+              }
+              return `
+                <button type="button" class="${cls}" data-tf-val="${it.val}" ${gameState.answeredCurrent ? "disabled" : ""}>
+                  <span class="option-key">${it.key}</span>
+                  <span>${it.label}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (q.type === "numeric_input") {
+        return `
+          <div class="card-3d-soft" style="margin-top:12px;">
+            <label for="numeric-answer" class="field-label">Masukkan Jawaban Angka (${escapeHtml(q.unit)})</label>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input id="numeric-answer" type="text" inputmode="decimal" class="input-3d" style="max-width:220px;" placeholder="Ketik angka..." ${gameState.answeredCurrent ? "disabled" : ""} value="${gameState.answeredCurrent && gameState.lastFeedback ? escapeHtml(gameState.lastFeedback.studentAnswerText) : ""}" />
+              <span class="mono-num" style="font-weight:800;">${escapeHtml(q.unit)}</span>
+              ${!gameState.answeredCurrent ? `<button type="button" id="btn-submit-numeric" class="btn-3d btn-primary">Periksa Jawaban</button>` : ""}
+            </div>
+            <p id="numeric-warn" class="hidden" style="color:var(--coral); font-weight:700; font-size:0.85rem; margin:8px 0 0;"></p>
+          </div>
+        `;
+      }
+
+      if (q.type === "drag_match") {
+        const leftItems = q._shuffledLeft || q.pairs.map(p => ({ id: p.id, text: p.left }));
+        const rightItems = q._shuffledRight || q.pairs.map(p => ({ id: p.id, text: p.right }));
+        const pairedLeftIds = Object.values(gameState.matchAssignments);
+
+        return `
+          <p style="margin:6px 0 0; font-size:0.86rem; color:var(--ink-muted); font-weight:600;">
+            Cara bermain: <strong>Seret kartu kiri ke kotak kanan</strong>, atau <strong>ketuk kartu kiri lalu ketuk kotak pasangannya</strong> (nyaman untuk layar sentuh & keyboard).
+          </p>
+          <div class="match-grid">
+            <div>
+              <div class="match-col-title">1. Konsep / Besaran</div>
+              ${leftItems.map(item => {
+                const isSelected = gameState.matchSelectionLeft === item.id;
+                const isPaired = pairedLeftIds.includes(item.id);
+                return `
+                  <button
+                    type="button"
+                    class="match-item ${isSelected ? "selected" : ""} ${isPaired ? "paired" : ""}"
+                    draggable="${!gameState.answeredCurrent}"
+                    data-match-left="${item.id}"
+                    ${gameState.answeredCurrent ? "disabled" : ""}
+                  >
+                    <span>${escapeHtml(item.text)}</span>
+                    <span style="font-size:0.78rem; color:var(--ink-muted);">${isSelected ? "Terpilih" : isPaired ? "✓ Dipasang" : "⠿"}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div>
+              <div class="match-col-title">2. Pasangan Makna / Penerapan</div>
+              ${rightItems.map((slot, idx) => {
+                const assignedLeftId = gameState.matchAssignments[idx];
+                const assignedObj = leftItems.find(l => l.id === assignedLeftId);
+                let slotCls = "match-slot";
+                if (assignedObj) slotCls += " filled";
+                if (gameState.answeredCurrent) {
+                  slotCls += assignedLeftId === slot.id ? " is-correct" : " is-wrong";
+                }
+                return `
+                  <div
+                    role="button"
+                    tabindex="${gameState.answeredCurrent ? -1 : 0}"
+                    class="${slotCls}"
+                    data-match-slot="${idx}"
+                    aria-label="Pasangkan untuk ${escapeHtml(slot.text)}"
+                  >
+                    <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(slot.text)}</div>
+                    <div style="font-size:0.82rem; font-weight:800; color:${assignedObj ? "var(--azure-dark)" : "#64748b"};">
+                      ${assignedObj ? `↳ Dipasangkan dengan: ${escapeHtml(assignedObj.text)} (ketuk untuk lepas)` : "↳ Letakkan / ketuk pasangan di sini"}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+          ${!gameState.answeredCurrent ? `
+            <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button type="button" id="btn-submit-match" class="btn-3d btn-primary">Periksa Semua Pasangan</button>
+              <span id="match-warn" style="color:var(--coral); font-weight:700; font-size:0.85rem;" class="hidden">Lengkapi keempat pasangan terlebih dahulu.</span>
+            </div>
+          ` : ""}
+        `;
+      }
+      return "";
+    }
+
+    function renderHintControls(q) {
+      const used = gameState.hintLevelUsed;
+      return `
+        <div style="margin-top:14px; padding-top:12px; border-top:2px dashed #e2e8f0;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <button type="button" id="btn-hint" class="btn-3d btn-amber btn-sm" ${used >= 2 ? "disabled" : ""}>
+              💡 ${used === 0 ? "Petunjuk 1" : used === 1 ? "Petunjuk 2" : "Semua Petunjuk Terbuka"}
+            </button>
+            <span style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+              ${used === 0 ? "Petunjuk mengurangi bonus kecepatan, poin dasar +10 tetap utuh." : used === 1 ? "Bonus kecepatan maks +2 (poin dasar +10 tetap utuh)." : "Bonus kecepatan 0 (poin dasar +10 tetap utuh)."}
+            </span>
+          </div>
+          ${used >= 1 ? `<div class="hint-box"><strong>Petunjuk 1:</strong> ${escapeHtml(q.hints[0])}</div>` : ""}
+          ${used >= 2 ? `<div class="hint-box"><strong>Petunjuk 2:</strong> ${escapeHtml(q.hints[1])}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderFeedbackBox() {
+      const fb = gameState.lastFeedback;
+      if (!fb) return "";
+      const isLast = gameState.activeIndex + 1 >= gameState.activeQueue.length || gameState.lives <= 0;
+      return `
+        <div class="feedback-box ${fb.isCorrect ? "ok" : "no"}" role="status" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong style="font-size:1.05rem;">
+              ${fb.isCorrect ? "✓ Jawaban Benar!" : "✗ Belum Tepat"}
+            </strong>
+            <span class="mono-num" style="font-weight:800;">
+              ${fb.isCorrect ? `+${fb.earnedPoints} poin` : "+0 poin · Nyawa berkurang 1"}
+            </span>
+          </div>
+          ${!fb.isCorrect ? `<p style="margin:0 0 6px; font-size:0.9rem;"><strong>Jawaban benar:</strong> ${escapeHtml(fb.correctAnswerText)}</p>` : ""}
+          <p style="margin:0 0 12px; font-size:0.94rem;"><strong>Pembahasan:</strong> ${escapeHtml(fb.explanation)}</p>
+          <button type="button" id="btn-next-question" class="btn-3d ${fb.isCorrect ? "btn-primary" : "btn-azure"}">
+            ${gameState.lives <= 0 ? "Lihat Hasil & Ulangi Level →" : isLast ? "Lihat Hasil Level →" : "Tantangan Berikutnya →"}
+          </button>
+        </div>
+      `;
+    }
+
+    function attachPlayingHandlers(q) {
+      // Handler Slider Simulasi
+      const slider = document.getElementById("sim-slider");
+      if (slider) {
+        slider.addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          gameState.sliderValue = val;
+          document.getElementById("sim-slider-val").textContent = `${val} ${q.sliderConfig.unit}`;
+          document.getElementById("sim-stage").innerHTML = renderQuestionVisual(q, val);
+        });
+      }
+
+      // Handler Pilihan Ganda & Slider Predict
+      document.querySelectorAll("[data-choice-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-choice-idx"));
+          submitAnswer(idx === q.answerIndex, q.options[idx], q.options[q.answerIndex]);
+        });
+      });
+
+      // Handler Benar/Salah
+      document.querySelectorAll("[data-tf-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-tf-val") === "true";
+          const chosenLabel = val ? "BENAR" : "SALAH";
+          const correctLabel = q.answerBool ? "BENAR" : "SALAH";
+          submitAnswer(val === q.answerBool, chosenLabel, correctLabel);
+        });
+      });
+
+      // Handler Isian Angka
+      const numBtn = document.getElementById("btn-submit-numeric");
+      const numInput = document.getElementById("numeric-answer");
+      if (numBtn && numInput) {
+        const submitNumeric = () => {
+          const raw = numInput.value.trim().toLowerCase();
+          if (!raw) {
+            const warn = document.getElementById("numeric-warn");
+            warn.textContent = "Ketikkan angka jawabanmu terlebih dahulu.";
+            warn.classList.remove("hidden");
+            numInput.focus();
+            return;
+          }
+          const normalized = raw.replace(",", ".").replace(/\s+/g, "");
+          const isMatch = q.acceptedAnswers.some(a => a.toLowerCase().replace(",", ".").replace(/\s+/g, "") === normalized);
+          submitAnswer(isMatch, `${numInput.value.trim()} ${q.unit}`, `${q.acceptedAnswers[0]} ${q.unit}`);
+        };
+        numBtn.addEventListener("click", submitNumeric);
+        numInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") submitNumeric();
+        });
+      }
+
+      // Handler Seret-Lepas & Ketuk-Pasangkan
+      if (q.type === "drag_match" && !gameState.answeredCurrent) {
+        const leftButtons = document.querySelectorAll("[data-match-left]");
+        const slotDivs = document.querySelectorAll("[data-match-slot]");
+
+        const assignPair = (leftId, slotIdx) => {
+          // Lepas jika leftId sebelumnya sudah terpasang di slot lain
+          for (const k of Object.keys(gameState.matchAssignments)) {
+            if (gameState.matchAssignments[k] === leftId) {
+              delete gameState.matchAssignments[k];
+            }
+          }
+          gameState.matchAssignments[slotIdx] = leftId;
+          gameState.matchSelectionLeft = null;
+          playSound("click");
+          render();
+        };
+
+        leftButtons.forEach(btn => {
+          const leftId = btn.getAttribute("data-match-left");
+          btn.addEventListener("click", () => {
+            playSound("click");
+            gameState.matchSelectionLeft = gameState.matchSelectionLeft === leftId ? null : leftId;
+            render();
+          });
+          btn.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", leftId);
+            gameState.matchSelectionLeft = leftId;
+          });
+        });
+
+        slotDivs.forEach(slotEl => {
+          const slotIdx = Number(slotEl.getAttribute("data-match-slot"));
+          const handleSlotActivate = () => {
+            if (gameState.matchSelectionLeft) {
+              assignPair(gameState.matchSelectionLeft, slotIdx);
+            } else if (gameState.matchAssignments[slotIdx]) {
+              delete gameState.matchAssignments[slotIdx];
+              playSound("click");
+              render();
+            }
+          };
+          slotEl.addEventListener("click", handleSlotActivate);
+          slotEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleSlotActivate();
+            }
+          });
+          slotEl.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            slotEl.classList.add("drag-over");
+          });
+          slotEl.addEventListener("dragleave", () => slotEl.classList.remove("drag-over"));
+          slotEl.addEventListener("drop", (e) => {
+            e.preventDefault();
+            slotEl.classList.remove("drag-over");
+            const droppedId = e.dataTransfer.getData("text/plain") || gameState.matchSelectionLeft;
+            if (droppedId) assignPair(droppedId, slotIdx);
+          });
+        });
+
+        const submitMatchBtn = document.getElementById("btn-submit-match");
+        if (submitMatchBtn) {
+          submitMatchBtn.addEventListener("click", () => {
+            const rightItems = q._shuffledRight || q.pairs.map(p => ({ id: p.id, text: p.right }));
+            if (Object.keys(gameState.matchAssignments).length < rightItems.length) {
+              document.getElementById("match-warn").classList.remove("hidden");
+              return;
+            }
+            const allCorrect = rightItems.every((slot, idx) => gameState.matchAssignments[idx] === slot.id);
+            const studentSummary = rightItems.map((slot, idx) => {
+              const chosen = q.pairs.find(p => p.id === gameState.matchAssignments[idx]);
+              return `${chosen ? chosen.left : "-"} → ${slot.text}`;
+            }).join("; ");
+            const correctSummary = q.pairs.map(p => `${p.left} → ${p.right}`).join("; ");
+            submitAnswer(allCorrect, studentSummary, correctSummary);
+          });
+        }
+      }
+
+      // Handler Petunjuk Bertingkat
+      const hintBtn = document.getElementById("btn-hint");
+      if (hintBtn) {
+        hintBtn.addEventListener("click", () => {
+          if (gameState.hintLevelUsed < 2) {
+            playSound("click");
+            gameState.hintLevelUsed += 1;
+            saveGame();
+            render();
+          }
+        });
+      }
+
+      // Handler Lanjut Soal
+      const nextBtn = document.getElementById("btn-next-question");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", nextStep);
+        nextBtn.focus();
+      }
+    }
+
+    function renderLevelSummary(container) {
+      const s = gameState.lastLevelSummary;
+      if (!s) {
+        gameState.screen = "MAP";
+        render();
+        return;
+      }
+      const nextLevelExists = s.level.id < GAME_CONFIG.levels.length;
+      const allLevelsCleared = Object.values(gameState.levelResults).filter(r => r.passed).length >= GAME_CONFIG.levels.length;
+
+      container.innerHTML = `
+        <div class="card-3d" style="max-width:660px; margin:0 auto; text-align:center;">
+          <div style="font-size:2.4rem; margin-bottom:6px;">
+            ${s.passed ? "⭐".repeat(s.stars) + "☆".repeat(3 - s.stars) : "🧭"}
+          </div>
+          <h1 class="pixel-title" style="font-size:1.3rem; margin:0 0 8px;">
+            ${s.passed ? `Level ${s.level.id} Tuntas!` : s.outOfLives ? "Nyawa Habis — Ayo Coba Lagi!" : "Belum Mencapai Ambang Lulus"}
+          </h1>
+          <p style="margin:0 0 16px; color:var(--ink-muted); font-weight:600;">
+            Zona: <strong>${escapeHtml(s.level.name)}</strong> (${escapeHtml(s.level.code)})
+          </p>
+
+          <div class="card-3d-soft" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:18px;">
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Jawaban Benar</div>
+              <div class="mono-num" style="font-size:1.3rem; font-weight:800;">${s.correctCount} / ${s.totalCount}</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Ketuntasan</div>
+              <div class="mono-num" style="font-size:1.3rem; font-weight:800;">${s.percent}%</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Skor Saat Ini</div>
+              <div class="mono-num" style="font-size:1.3rem; font-weight:800;">${gameState.score}</div>
+            </div>
+          </div>
+
+          <p style="margin:0 0 18px; font-size:0.95rem;">
+            ${s.passed
+              ? `Selamat! Kamu melampaui ambang lulus ${GAME_CONFIG.passThresholdPercent}%. ${nextLevelExists ? "Zona berikutnya telah terbuka!" : "Semua zona telah kamu taklukkan!"}`
+              : `Dibutuhkan minimal ${GAME_CONFIG.passThresholdPercent}% jawaban benar tanpa kehabisan nyawa untuk membuka level berikutnya. Soal akan diacak ulang agar kamu makin mahir!`
+            }
+          </p>
+
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            ${!s.passed ? `<button type="button" id="btn-retry-level" class="btn-3d btn-primary">↻ Ulangi Level ${s.level.id}</button>` : ""}
+            ${s.passed && nextLevelExists ? `<button type="button" id="btn-go-next-level" class="btn-3d btn-primary">Lanjut ke Level ${s.level.id + 1} →</button>` : ""}
+            ${allLevelsCleared ? `<button type="button" id="btn-go-report" class="btn-3d btn-amber">🏆 Lihat Laporan Akhir & PDF</button>` : ""}
+            <button type="button" id="btn-summary-map" class="btn-3d">Kembali ke Peta</button>
+          </div>
+        </div>
+      `;
+
+      const retryBtn = document.getElementById("btn-retry-level");
+      if (retryBtn) retryBtn.addEventListener("click", () => { playSound("click"); startLevel(s.level.id); });
+
+      const nextLvlBtn = document.getElementById("btn-go-next-level");
+      if (nextLvlBtn) nextLvlBtn.addEventListener("click", () => { playSound("click"); startLevel(s.level.id + 1); });
+
+      const repBtn = document.getElementById("btn-go-report");
+      if (repBtn) repBtn.addEventListener("click", () => {
+        playSound("click");
+        gameState.screen = "FINAL_REPORT";
+        saveGame();
+        render();
+      });
+
+      document.getElementById("btn-summary-map").addEventListener("click", () => {
+        playSound("click");
+        gameState.screen = "MAP";
+        saveGame();
+        render();
+      });
+    }
+
+    function computeConceptStats() {
+      return GAME_CONFIG.levels.map(level => {
+        const records = gameState.history.filter(h => h.levelId === level.id);
+        const correct = records.filter(r => r.isCorrect).length;
+        const wrong = records.filter(r => !r.isCorrect).length;
+        const total = records.length;
+        const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+        const needsReview = total === 0 || accuracy < 80;
+        return { level, correct, wrong, total, accuracy, needsReview };
+      });
+    }
+
+    function renderFinalReport(container) {
+      const conceptStats = computeConceptStats();
+      const reviewList = conceptStats.filter(c => c.needsReview);
+      const wrongAnswers = gameState.history.filter(h => !h.isCorrect);
+      const leaderboard = loadLeaderboard();
+
+      container.innerHTML = `
+        <div class="card-3d" style="margin-bottom:18px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--azure-dark);">
+                ${escapeHtml(GAME_CONFIG.schoolName)} · ${escapeHtml(GAME_CONFIG.subject)}
+              </div>
+              <h1 class="pixel-title" style="font-size:1.35rem; margin:4px 0;">Laporan Hasil Petualangan</h1>
+              <div style="font-size:0.92rem; font-weight:600; color:var(--ink-muted);">
+                Siswa: <strong>${escapeHtml(gameState.playerName)}</strong> (Kelas ${escapeHtml(gameState.playerClass)}) · Tanggal: ${new Date().toLocaleDateString("id-ID")}
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="btn-download-pdf" class="btn-3d btn-primary">📄 Unduh Laporan PDF</button>
+              <button type="button" id="btn-report-map" class="btn-3d">Peta Level</button>
+              <button type="button" id="btn-report-restart" class="btn-3d btn-amber">↺ Main Lagi</button>
+            </div>
+          </div>
+          <p id="pdf-status-msg" class="hidden" style="margin:10px 0 0; font-weight:700; color:var(--coral);"></p>
+
+          <div class="card-3d-soft" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:16px;">
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Skor Total</div>
+              <div class="mono-num" style="font-size:1.5rem; font-weight:800; color:var(--emerald-dark);">${gameState.score}</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Total Bintang</div>
+              <div class="mono-num" style="font-size:1.5rem; font-weight:800;">${getTotalStars()} / 12 ⭐</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Streak Terbaik</div>
+              <div class="mono-num" style="font-size:1.5rem; font-weight:800;">${gameState.maxStreak}x 🔥</div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--ink-muted); font-weight:700;">Lencana Diraih</div>
+              <div class="mono-num" style="font-size:1.5rem; font-weight:800;">${gameState.badges.length} / ${GAME_CONFIG.badges.length}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card-3d">
+            <h2 class="pixel-title" style="font-size:1rem; margin:0 0 12px;">Capaian per Konsep (TP)</h2>
+            <table class="leaderboard-table">
+              <thead><tr><th>Konsep / Level</th><th>Bintang</th><th>Benar / Salah</th><th>Status</th></tr></thead>
+              <tbody>
+                ${conceptStats.map(c => {
+                  const res = gameState.levelResults[c.level.id];
+                  const stars = res ? res.stars : 0;
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(c.level.code)}</strong><br/><span style="font-size:0.8rem; color:var(--ink-muted);">${escapeHtml(c.level.name)}</span></td>
+                      <td>${"⭐".repeat(stars) + "☆".repeat(3 - stars)}</td>
+                      <td class="mono-num"><span style="color:var(--emerald-dark); font-weight:800;">${c.correct}✓</span> / <span style="color:var(--coral); font-weight:800;">${c.wrong}✗</span></td>
+                      <td style="font-size:0.82rem; font-weight:800; color:${c.needsReview ? "var(--amber)" : "var(--emerald-dark)"};">
+                        ${c.total === 0 ? "Belum Dikerjakan" : c.needsReview ? "Perlu Diulang" : "Sangat Baik"}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+
+            <div class="hint-box" style="margin-top:14px;">
+              <strong>Saran Konsep yang Perlu Diulang:</strong><br/>
+              ${reviewList.length === 0
+                ? "Luar biasa! Semua konsep telah kamu kuasai dengan akurasi sangat baik (≥ 80%)."
+                : reviewList.map(r => `• ${escapeHtml(r.level.code)} (${escapeHtml(r.level.name)}): ${escapeHtml(r.level.subtitle)}`).join("<br/>")
+              }
+            </div>
+          </div>
+
+          <div class="card-3d">
+            <h2 class="pixel-title" style="font-size:1rem; margin:0 0 12px;">Lencana & Papan Skor Top 5</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              ${GAME_CONFIG.badges.map(b => {
+                const ok = gameState.badges.includes(b.id);
+                return `<span style="padding:6px 10px; border:2px solid var(--border); border-radius:8px; font-size:0.84rem; font-weight:700; background:${ok ? "#fffbeb" : "#f1f5f9"}; opacity:${ok ? 1 : 0.45};">
+                  ${b.icon} ${escapeHtml(b.title)}
+                </span>`;
+              }).join("")}
+            </div>
+            <table class="leaderboard-table">
+              <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th></tr></thead>
+              <tbody>
+                ${leaderboard.map((row, i) => `
+                  <tr>
+                    <td class="mono-num"><strong>${i + 1}</strong></td>
+                    <td>${escapeHtml(row.name)}</td>
+                    <td>${escapeHtml(row.kelas)}</td>
+                    <td class="mono-num"><strong>${row.score}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-3d">
+          <h2 class="pixel-title" style="font-size:1rem; margin:0 0 12px;">Catatan Pembahasan Soal yang Salah (${wrongAnswers.length})</h2>
+          ${wrongAnswers.length === 0
+            ? `<p style="margin:0; font-weight:700; color:var(--emerald-dark);">✓ Tidak ada soal yang salah! Semua jawaban tercatat benar.</p>`
+            : `<div style="display:grid; gap:12px;">
+                ${wrongAnswers.map((item, idx) => `
+                  <div class="card-3d-soft">
+                    <div style="font-size:0.8rem; font-weight:800; color:var(--ink-muted);">${idx + 1}. ${escapeHtml(item.tpCode)} · ${escapeHtml(item.levelName)}</div>
+                    <div style="font-weight:800; margin:4px 0;">${escapeHtml(item.prompt)}</div>
+                    <div style="font-size:0.88rem; color:var(--coral);"><strong>Jawabanmu:</strong> ${escapeHtml(item.studentAnswer)}</div>
+                    <div style="font-size:0.88rem; color:var(--emerald-dark);"><strong>Kunci Benar:</strong> ${escapeHtml(item.correctAnswer)}</div>
+                    <div style="font-size:0.88rem; margin-top:4px;"><strong>Pembahasan:</strong> ${escapeHtml(item.explanation)}</div>
+                  </div>
+                `).join("")}
+              </div>`
+          }
+        </div>
+      `;
+
+      document.getElementById("btn-download-pdf").addEventListener("click", downloadReportPDF);
+      document.getElementById("btn-report-map").addEventListener("click", () => {
+        playSound("click");
+        gameState.screen = "MAP";
+        saveGame();
+        render();
+      });
+      document.getElementById("btn-report-restart").addEventListener("click", openRestartModal);
+    }
+
+    /* =======================================================================
+       BAGIAN 8: EKSPOR LAPORAN PDF (jsPDF)
+       ======================================================================= */
+    function downloadReportPDF() {
+      const statusEl = document.getElementById("pdf-status-msg");
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        statusEl.textContent = "Pustaka PDF (jsPDF) belum termuat. Pastikan perangkat terhubung ke internet lalu coba lagi.";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+      statusEl.classList.add("hidden");
+      playSound("click");
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const margin = 15;
+      const maxWidth = 180;
+      let y = 18;
+
+      const checkPage = (needed = 12) => {
+        if (y + needed > 280) {
+          doc.addPage();
+          y = 18;
+        }
+      };
+
+      const writeWrapped = (text, fontSize = 10, isBold = false, gap = 5) => {
+        doc.setFont("helvetica", isBold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+        const lines = doc.splitTextToSize(String(text), maxWidth);
+        lines.forEach(line => {
+          checkPage(7);
+          doc.text(line, margin, y);
+          y += gap;
+        });
+      };
+
+      // Kop Laporan
+      writeWrapped(`LAPORAN HASIL BELAJAR INTERAKTIF - ${GAME_CONFIG.schoolName.toUpperCase()}`, 13, true, 6);
+      writeWrapped(`Topik: ${GAME_CONFIG.topic} (${GAME_CONFIG.subject})`, 10.5, true, 6);
+      doc.setDrawColor(30, 41, 59);
+      doc.line(margin, y - 2, margin + maxWidth, y - 2);
+      y += 3;
+
+      // Identitas & Skor
+      const todayStr = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+      writeWrapped(`Nama Siswa : ${gameState.playerName} (Kelas ${gameState.playerClass})`, 10.5, false, 5.5);
+      writeWrapped(`Tanggal    : ${todayStr}`, 10.5, false, 5.5);
+      writeWrapped(`Skor Total : ${gameState.score} poin   |   Total Bintang: ${getTotalStars()}/12   |   Streak Maks: ${gameState.maxStreak}x`, 10.5, true, 6);
+
+      const earnedBadgeNames = gameState.badges
+        .map(id => GAME_CONFIG.badges.find(b => b.id === id)?.title)
+        .filter(Boolean);
+      writeWrapped(`Lencana Diraih: ${earnedBadgeNames.length ? earnedBadgeNames.join(", ") : "Belum ada lencana"}`, 10, false, 7);
+
+      // Ringkasan per Level
+      writeWrapped("RINGKASAN HASIL PER LEVEL & KONSEP:", 11, true, 6);
+      const conceptStats = computeConceptStats();
+      conceptStats.forEach(c => {
+        const res = gameState.levelResults[c.level.id];
+        const stars = res ? res.stars : 0;
+        const statusTxt = c.total === 0 ? "Belum dikerjakan" : c.needsReview ? "Perlu diulang" : "Tuntas baik";
+        writeWrapped(`- Level ${c.level.id} (${c.level.code} - ${c.level.name}): Benar ${c.correct}, Salah ${c.wrong}, Bintang ${stars}/3 [${statusTxt}]`, 9.8, false, 5.2);
+      });
+
+      const reviewList = conceptStats.filter(c => c.needsReview);
+      y += 2;
+      writeWrapped(
+        "Konsep yang Perlu Diulang: " + (reviewList.length ? reviewList.map(r => `${r.level.code} (${r.level.subtitle})`).join("; ") : "Tidak ada, semua konsep sudah dikuasai dengan baik!"),
+        10,
+        true,
+        6
+      );
+
+      // Daftar Soal yang Salah & Pembahasannya
+      y += 3;
+      const wrongAnswers = gameState.history.filter(h => !h.isCorrect);
+      writeWrapped(`DAFTAR SOAL YANG SALAH & PEMBAHASAN (${wrongAnswers.length} soal):`, 11, true, 6);
+      if (wrongAnswers.length === 0) {
+        writeWrapped("Hebat! Tidak ada jawaban yang salah pada sesi ini.", 10, false, 6);
+      } else {
+        wrongAnswers.forEach((w, idx) => {
+          checkPage(24);
+          writeWrapped(`${idx + 1}. [${w.tpCode} - ${w.levelName}] ${w.prompt}`, 9.8, true, 4.8);
+          writeWrapped(`   Jawaban Siswa : ${w.studentAnswer}`, 9.5, false, 4.5);
+          writeWrapped(`   Kunci Benar   : ${w.correctAnswer}`, 9.5, false, 4.5);
+          writeWrapped(`   Pembahasan    : ${w.explanation}`, 9.5, false, 5.5);
+          y += 1.5;
+        });
+      }
+
+      const safeStudent = (gameState.playerName || "Siswa").trim().replace(/[^a-zA-Z0-9]+/g, "_");
+      const fileName = `Hasil_${GAME_CONFIG.pdfTopicSlug}_${safeStudent}.pdf`;
+      doc.save(fileName);
+    }
+
+    /* =======================================================================
+       BAGIAN 9: KONTROL GLOBAL & INISIALISASI
+       ======================================================================= */
+    function openRestartModal() {
+      playSound("click");
+      document.getElementById("restart-modal").classList.remove("hidden");
+      document.getElementById("btn-cancel-restart").focus();
+    }
+
+    function closeRestartModal() {
+      document.getElementById("restart-modal").classList.add("hidden");
+    }
+
+    function initApp() {
+      const saved = safeGetStorage(GAME_CONFIG.storageKeyState);
+      if (saved && typeof saved === "object" && saved.playerName) {
+        gameState = { ...DEFAULT_STATE(), ...saved };
+        // Jika sedang di tengah drag_match saat reload, siapkan ulang shuffled array-nya
+        if (gameState.screen === "PLAYING" && gameState.activeQueue[gameState.activeIndex]) {
+          const q = gameState.activeQueue[gameState.activeIndex];
+          if (q.type === "drag_match" && !q._shuffledLeft) {
+            q._shuffledLeft = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.left })));
+            q._shuffledRight = shuffleArray(q.pairs.map(p => ({ id: p.id, text: p.right })));
+          }
+        }
+      }
+
+      document.getElementById("btn-music").addEventListener("click", () => {
+        isMusicEnabled = !isMusicEnabled;
+        if (isMusicEnabled && isMuted) {
+          isMuted = false;
+        }
+        syncBacksound();
+        playSound("click");
+      });
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        isMuted = !isMuted;
+        syncBacksound();
+        if (!isMuted) playSound("click");
+      });
+
+      document.getElementById("btn-back-map").addEventListener("click", () => {
+        playSound("click");
+        gameState.screen = "MAP";
+        saveGame();
+        setMascot("Kamu kembali ke Peta Petualangan. Pilih zona mana yang ingin ditaklukkan!", "happy");
+        render();
+      });
+
+      document.getElementById("btn-restart").addEventListener("click", openRestartModal);
+      document.getElementById("btn-cancel-restart").addEventListener("click", closeRestartModal);
+      document.getElementById("btn-confirm-restart").addEventListener("click", () => {
+        playSound("click");
+        closeRestartModal();
+        gameState = DEFAULT_STATE();
+        saveGame();
+        setMascot("Petualangan baru siap dimulai! Silakan isi namamu terlebih dahulu.", "happy");
+        render();
+      });
+
+      // Jika sesi tersimpan langsung dibuka di tengah petualangan, mulai backsound saat interaksi pertama
+      const resumeBgmOnGesture = () => {
+        syncBacksound();
+      };
+      document.addEventListener("pointerdown", resumeBgmOnGesture, { once: true });
+      document.addEventListener("keydown", resumeBgmOnGesture, { once: true });
+
+      renderGuideAvatar();
+      render();
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

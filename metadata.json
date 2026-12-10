@@ -1,0 +1,6 @@
+{
+  "name": "Petualangan Getaran, Gelombang & Cahaya — SMPN 10 Jember",
+  "description": "Media pembelajaran interaktif gamifikasi IPA SMP Kelas 8 Fase D tentang Getaran, Gelombang, Sifat Cahaya, dan Alat Optik Sederhana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
